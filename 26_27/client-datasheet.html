@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Client datasheet · Hampshire Digital Collective</title>
+    <link rel="stylesheet" href="guide/css/common.css">
+    <link rel="stylesheet" href="guide/css/components.css">
+    <link rel="stylesheet" href="guide/css/print.css" media="print">
+  </head>
+  <body class="client-datasheet">
+    <a href="#content" class="skip">Skip to content</a>
+    <main>
+      <!-- Shared navigation. Edit teacher_26_27/navigation.html and run package.py. -->
+      <nav aria-label="Project">
+        <div class="links">
+          <a href="index.html">Brief</a>
+          <a href="assignment.html">Project guide</a>
+          <a href="design.html">DB concepts</a>
+          <a href="build.html">Build guide</a>
+          <a href="practice.html">SQLite lab</a>
+          <a href="client-datasheet.html" aria-current="page">Client data</a>
+        </div>
+        <div class="display" role="group" aria-label="Display settings">
+          <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </g>
+            </svg>
+          </button>
+          <button id="tintButton" type="button" aria-label="Screen tint" aria-expanded="false" aria-controls="tintPanel" title="Screen tint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5C10 6 4.8 11.2 4.8 14.7a7.2 7.2 0 0 0 14.4 0C19.2 11.2 14 6 12 2.5Z" fill="var(--wash,none)"/>
+              <path d="M8.4 15a3.6 3.6 0 0 0 3 3.5"/>
+            </svg>
+          </button>
+          <div id="tintPanel" role="group" aria-label="Choose a screen tint" hidden>
+            <div class="tintTitle"><b>Screen tint</b><button type="button" id="clearTint">Clear</button></div>
+            <div class="swatches"></div>
+            <label for="strength">Strength <output id="level" for="strength"></output></label>
+            <input id="strength" type="range" min="10" max="100" step="5" value="50">
+          </div>
+          <span class="typeSize">
+            <button id="smaller" type="button" aria-label="Decrease text size" title="Smaller text"><span aria-hidden="true">A</span></button>
+            <button id="normal" type="button" aria-label="Reset text size" title="Reset text size">100%</button>
+            <button id="bigger" type="button" aria-label="Increase text size" title="Larger text"><span aria-hidden="true">A</span></button>
+          </span>
+        </div>
+      </nav>
+
+      <div id="content">
+        <header>
+          <div>Hampshire Digital Collective</div>
+          <h1>Client datasheet</h1>
+          <p>
+            We want to replace our spreadsheets with one events database. Use these details to design it and
+            check that it works for our staff.
+          </p>
+        </header>
+
+        <!-- Records -->
+        <details data-chapter id="records" open>
+          <summary><span>01</span>What staff need to record</summary>
+          <section>
+            <p>
+              Import the <a href="#files">client CSV files</a>. Check for errors and keep a note of what you
+              corrected and why.
+            </p>
+            <dl>
+              <dt>Members</dt>
+              <dd>Staff need to find people by name or email and update their details.</dd>
+              <dt>Events</dt>
+              <dd>
+                Staff need the name, type, date, venue and number of places for each event. The same workshop
+                might run on several dates.
+              </dd>
+              <dt>Bookings</dt>
+              <dd>
+                A member can book several events. Each event can have many members. Stop anyone booking the
+                same event twice.
+              </dd>
+            </dl>
+            <aside>
+              <strong>Check your design.</strong>
+              If two members share a name, how will staff know which person to book in?
+            </aside>
+          </section>
+        </details>
+
+        <!-- Forms -->
+        <details data-chapter id="forms">
+          <summary><span>02</span>Attendance, feedback and forms</summary>
+          <section>
+            <dl>
+              <dt>Attendance</dt>
+              <dd>Staff need to mark who came. Someone who booked a place might have missed the event.</dd>
+              <dt>Feedback</dt>
+              <dd>
+                Attendees can give a whole-number rating from 1 to 5 and leave a comment. They can skip
+                feedback. A missing rating should stay blank.
+              </dd>
+              <dt>Data entry</dt>
+              <dd>
+                Staff need to use forms to add, find, edit and delete records. Check that valid entries work
+                and invalid ones are rejected.
+              </dd>
+            </dl>
+            <aside>
+              <strong>Try it with someone else.</strong>
+              Can they find a booking and record attendance using your instructions? Ask what they found
+              difficult.
+            </aside>
+          </section>
+        </details>
+
+        <!-- Reports -->
+        <details data-chapter id="reports">
+          <summary><span>03</span>What each report should show</summary>
+          <section>
+            <p>Use clear headings. Save each report as a SQL view so staff can run it after the data changes.</p>
+            <dl>
+              <dt>Event register · Door staff</dt>
+              <dd>
+                For one chosen event, show the event name and date. List everyone booked in alphabetical order
+                so staff can find people quickly.
+              </dd>
+              <dt>Attendance · Event organiser</dt>
+              <dd>
+                For each past event, show its name and date, how many people booked and how many came. Put the
+                event with the most attendees first.
+              </dd>
+              <dt>Ratings · Programme team</dt>
+              <dd>
+                For each event with ratings, show its name and date, average rating and number of ratings. Put
+                the highest average first.
+              </dd>
+            </dl>
+            <aside>
+              <strong>Which event should we repeat?</strong>
+              Use figures from your reports to explain your recommendation. How much confidence do you have in
+              the ratings?
+            </aside>
+          </section>
+        </details>
+
+        <!-- Extras -->
+        <details data-chapter id="extras">
+          <summary><span>04</span>Optional extras</summary>
+          <section>
+            <p>
+              Explore an extra feature once the essential requirements work. See the
+              <a href="assignment.html#extend">extension guide</a>. Choose a problem that matters to the
+              client.
+            </p>
+            <dl>
+              <dt>Waiting lists</dt>
+              <dd>When a place becomes available, how will staff know who to contact first?</dd>
+              <dt>Member interests</dt>
+              <dd>How could staff find members interested in more than one type of event?</dd>
+              <dt>Venue accessibility</dt>
+              <dd>How could staff find nearby venues that offer particular facilities?</dd>
+            </dl>
+          </section>
+        </details>
+
+        <!-- Files -->
+        <details data-chapter id="files">
+          <summary><span>05</span>Download the client files</summary>
+          <section>
+            <p>
+              Use both files. All people and events are fictional. The client is reviewing its autumn 2026
+              programme. All these sessions have finished.
+            </p>
+            <p><a download href="data/programme.csv">Programme CSV</a> · Dates, venues and places</p>
+            <p><a download href="data/booking-log.csv">Booking log CSV</a> · Sign-ups, attendance and feedback</p>
+            <p>
+              Keep the originals. The same person can appear several times. Codes identify a particular member
+              or session, even when names repeat. Attendance uses 1 for present and 0 for absent.
+            </p>
+            <aside>
+              Ignore stray spaces around names and emails. Keep only one copy of an identical booking. If a
+              score is outside the scale, no replacement is available. Keep the booking and leave the rating
+              blank.
+              <a href="assignment.html#build">Import help</a>
+            </aside>
+          </section>
+        </details>
+      </div>
+      <footer>
+        <span>Level 2 Digital · H/618/3678 · 2026–27</span>
+        <a href="Digital%20Collective%20-%20Database%20assignment%20brief.pdf">Print brief (PDF)</a>
+      </footer>
+    </main>
+    <script src="guide/common.js"></script>
+  </body>
+</html>

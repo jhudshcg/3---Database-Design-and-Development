@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Build Neon Arcade · Database workshop</title>
+    <link rel="stylesheet" href="guide/css/common.css">
+    <link rel="stylesheet" href="guide/css/components.css">
+    <link rel="stylesheet" href="guide/css/build.css">
+    <link rel="stylesheet" href="guide/css/print.css" media="print">
+  </head>
+  <body class="build">
+    <a href="#content" class="skip">Skip to content</a>
+    <main>
+      <!-- Shared navigation. Edit teacher_26_27/navigation.html and run package.py. -->
+      <nav aria-label="Project">
+        <div class="links">
+          <a href="index.html">Brief</a>
+          <a href="assignment.html">Project guide</a>
+          <a href="design.html">DB concepts</a>
+          <a href="build.html" aria-current="page">Build guide</a>
+          <a href="practice.html">SQLite lab</a>
+          <a href="client-datasheet.html">Client data</a>
+        </div>
+        <div class="display" role="group" aria-label="Display settings">
+          <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </g>
+            </svg>
+          </button>
+          <button id="tintButton" type="button" aria-label="Screen tint" aria-expanded="false" aria-controls="tintPanel" title="Screen tint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5C10 6 4.8 11.2 4.8 14.7a7.2 7.2 0 0 0 14.4 0C19.2 11.2 14 6 12 2.5Z" fill="var(--wash,none)"/>
+              <path d="M8.4 15a3.6 3.6 0 0 0 3 3.5"/>
+            </svg>
+          </button>
+          <div id="tintPanel" role="group" aria-label="Choose a screen tint" hidden>
+            <div class="tintTitle"><b>Screen tint</b><button type="button" id="clearTint">Clear</button></div>
+            <div class="swatches"></div>
+            <label for="strength">Strength <output id="level" for="strength"></output></label>
+            <input id="strength" type="range" min="10" max="100" step="5" value="50">
+          </div>
+          <span class="typeSize">
+            <button id="smaller" type="button" aria-label="Decrease text size" title="Smaller text"><span aria-hidden="true">A</span></button>
+            <button id="normal" type="button" aria-label="Reset text size" title="Reset text size">100%</button>
+            <button id="bigger" type="button" aria-label="Increase text size" title="Larger text"><span aria-hidden="true">A</span></button>
+          </span>
+        </div>
+      </nav>
+
+      <div id="content" class="workshop">
+        <header>
+          <div>Neon Arcade · Build practice</div>
+          <h1>Build your first database</h1>
+          <p>
+            A player taps their card, plays Drift and scores 70. Build three linked tables to find out who it
+            was.
+          </p>
+        </header>
+        <div class="actions">
+          <button data-editor="open">SQLite3 Editor help</button>
+          <a href="design.html#example">See the arcade ERD</a>
+          <a href="#vscode">Work in VS Code</a>
+          <a href="assignment.html#build">Project checklist</a>
+        </div>
+        <p>
+          <b>Steps 1–5</b> · Practise here. Each run starts fresh with the earlier steps already done. <b>Step
+          6</b> · Build a copy in VS Code. The extra SQL exercises are optional.
+        </p>
+
+        <!-- Players -->
+        <details data-chapter id="players">
+          <summary><span>01</span>Turn one box into a table</summary>
+          <section>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#decisions" target="_blank" rel="noopener" aria-label="Tables and fields (design guide, new tab)">Tables and fields ↗</a>
+              <a href="design.html#keys" target="_blank" rel="noopener" aria-label="Primary keys (design guide, new tab)">Primary keys ↗</a>
+            </div>
+            <div id="first-steps">
+              <h3>Will SQLite let us give a player −5 credits?</h3>
+              <p>
+                The arcade allows 0 to 20 credits. First try a tiny practice table. Read the question, predict
+                the result and run each step. These trials use a temporary database.
+              </p>
+              <div id="trialOutput" class="scroll" aria-live="polite"></div>
+              <div id="trialStage">
+                <p id="trialQuestion"></p>
+                <pre id="trialSQL"></pre>
+              </div>
+              <div class="actions">
+                <button class="primary" id="trialNext">Create the table →</button>
+                <button id="trialReset" hidden>Start again</button>
+              </div>
+              <ol class="findings" id="trialHistory" aria-live="polite"></ol>
+            </div>
+            <div class="illustrated">
+              <div>
+                <h3>Now build the players table</h3>
+                <p>
+                  Start with <b>players</b> because it needs no other table. Each row in the
+                  <a href="design.html#dictionary">data dictionary</a> becomes a field. Choose a field below to
+                  find its SQL.
+                </p>
+              </div>
+              <figure data-picture="build"></figure>
+            </div>
+            <div class="scroll">
+              <table id="fieldMap" class="field-map value-buttons">
+                <tr>
+                  <th>Field</th>
+                  <th>Rule in the design</th>
+                  <th>SQL to look for</th>
+                </tr>
+                <tr>
+                  <td><button data-field="id" aria-pressed="false">id</button></td>
+                  <td>Identify one player</td>
+                  <td>PRIMARY KEY</td>
+                </tr>
+                <tr>
+                  <td><button data-field="alias" aria-pressed="false">alias</button></td>
+                  <td>Required, distinct, 2–12 characters</td>
+                  <td>NOT NULL, UNIQUE, CHECK</td>
+                </tr>
+                <tr>
+                  <td><button data-field="credits" aria-pressed="false">credits</button></td>
+                  <td>Start at 0, allow whole numbers from 0 to 20</td>
+                  <td>DEFAULT, CHECK</td>
+                </tr>
+              </table>
+            </div>
+            <p id="fieldHint" role="status">
+              <code>CREATE TABLE</code> names the table. Separate field definitions with commas inside the
+              brackets. End each statement with a semicolon.
+            </p>
+            <div class="run">
+              <textarea spellcheck="false" aria-label="Create players" data-player-sql>CREATE TABLE players (
+  id INTEGER PRIMARY KEY,
+  alias TEXT NOT NULL UNIQUE
+    CHECK(length(trim(alias)) BETWEEN 2 AND 12),
+  credits INTEGER NOT NULL DEFAULT 0
+    CHECK(typeof(credits) = 'integer'
+          AND credits BETWEEN 0 AND 20)
+);
+SELECT name, type FROM pragma_table_info('players');</textarea>
+            </div>
+            <p>
+              <b>Check</b> · The last line asks SQLite for the field names and types. Do they match the three
+              above? These are field definitions. We add players in step 4.
+            </p>
+            <details>
+              <summary>How do the name and credit checks work?</summary>
+              <section>
+                <p>
+                  <code>trim(alias)</code> ignores spaces at the ends for this check. <code>length</code>
+                  counts the remaining characters. <code>BETWEEN</code> includes both ends. A name of only
+                  spaces will fail. The rule does not remove spaces from the saved name.
+                </p>
+                <p>
+                  <code>typeof</code> checks how SQLite stores a value. The credits rule needs both a whole
+                  number <b>and</b> a value in range.
+                </p>
+                <p class="principle">
+                  A type describes the data. A rule tests whether a value is allowed. Test each rule with one
+                  input that should pass and one that should fail.
+                </p>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-create">
+              <summary>Practise with SQL · Try a prize table</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#create">Lab · Create a table ↗</a>
+                  <a href="practice.html#drop">Lab · Delete or drop? ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. <b>Use a fresh copy for
+                  this trial.</b> The arcade wants to try offering prizes. What will you see before you add
+                  one? Run each statement separately.
+                </p>
+                <pre class="practice-code">CREATE TABLE practice_prizes (
+  id INTEGER PRIMARY KEY,
+  label TEXT NOT NULL
+);
+
+SELECT * FROM practice_prizes;</pre>
+                <p>
+                  <b>Try it</b> · Add a prize below. Change Badge to a prize of your choice before running the
+                  INSERT. Run the SELECT again.
+                </p>
+                <pre class="practice-code">INSERT INTO practice_prizes (id, label)
+VALUES (1, 'Badge');
+
+SELECT * FROM practice_prizes;</pre>
+                <p>
+                  <b>Finish the trial</b> · Try the <a href="practice.html#drop">delete or drop demo</a> first.
+                  Check your file name. Only remove the <code>practice_prizes</code> table you just created. If
+                  CREATE failed, stop and start with a fresh copy.
+                </p>
+                <pre class="practice-code">DROP TABLE practice_prizes;
+
+SELECT name FROM sqlite_master
+WHERE type = 'table' ORDER BY name;</pre>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      CREATE sets up a table with two fields and no rows. INSERT adds a row with your prize.
+                      DROP removes the whole trial table, including that row. The arcade tables stay in the
+                      list.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#games">Next · Try the second table →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Games -->
+        <details data-chapter id="games">
+          <summary><span>02</span>Build a second independent table</summary>
+          <section>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#types" target="_blank" rel="noopener" aria-label="Choosing a data type (design guide, new tab)">Choosing a data type ↗</a>
+              <a href="design.html#rules" target="_blank" rel="noopener" aria-label="Validation rules (design guide, new tab)">Validation rules ↗</a>
+            </div>
+            <div class="illustrated">
+              <div>
+                <p>
+                  The manager needs a title and a price for every game. Each title must be unique. Each price
+                  must be above zero. Spot the field that could hold 1.50.
+                </p>
+              </div>
+              <figure data-picture="gamePrice"></figure>
+            </div>
+            <div class="run">
+              <textarea spellcheck="false" aria-label="Create games">CREATE TABLE games (
+  id INTEGER PRIMARY KEY,
+  title TEXT UNIQUE NOT NULL,
+  price REAL NOT NULL CHECK(price &gt; 0)
+);
+SELECT name FROM sqlite_schema WHERE type = 'table';</textarea>
+            </div>
+            <p>
+              <b>Check</b> · You should see players and games. Where could you add a short description of each
+              game?
+            </p>
+            <details>
+              <summary>Try adding a field yourself</summary>
+              <section>
+                <p>
+                  Give the new field a name and a type. Add it inside the brackets. Use a comma to separate it
+                  from the previous field.
+                </p>
+                <p>
+                  Change the final SELECT to the one below. Run both statements to check that your new field
+                  appears.
+                </p>
+                <pre class="practice-code">SELECT name, type FROM pragma_table_info('games');</pre>
+                <p>
+                  If SQLite stops near the field name, check the comma and brackets. Reset the example when you
+                  finish.
+                </p>
+              </section>
+            </details>
+            <details>
+              <summary>Why check the type as well?</summary>
+              <section>
+                <p>
+                  In ordinary SQLite tables a positive range check on its own can still let text through. Try
+                  adding <code>INSERT INTO games VALUES (50,'Test','free');</code> at the end. Run it, then
+                  strengthen the check to <code>CHECK(typeof(price) = 'real' AND price &gt; 0)</code> and try
+                  again. How could you test both versions?
+                </p>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-games">
+              <summary>Practise with SQL · Inspect the fields</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#create">Lab · Create a table ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. The games table already
+                  exists. Use SQLite’s <code>table_info</code> to check its design. A 1 in the <code>pk</code>
+                  column marks the primary key here.
+                </p>
+                <pre class="practice-code">SELECT name, type, pk
+FROM pragma_table_info('games');</pre>
+                <p>
+                  <b>Try it</b> · Compare the result with your CREATE statement above. Now inspect players.
+                  Which fields use the same type but do different jobs?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      In games, id is the key and price uses REAL. In players, id and credits both use INTEGER.
+                      One identifies a player and the other stores a balance.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#scores">Next · Create the links →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Scores -->
+        <details data-chapter id="scores">
+          <summary><span>03</span>Turn each line into a link</summary>
+          <section>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#keys" target="_blank" rel="noopener" aria-label="Foreign keys (design guide, new tab)">Foreign keys ↗</a>
+              <a href="design.html#relationships" target="_blank" rel="noopener" aria-label="One-to-many links (design guide, new tab)">One-to-many links ↗</a>
+            </div>
+            <div class="illustrated">
+              <div>
+                <p>
+                  One play needs a player and a game. In the <a href="design.html#example">ERD</a>, two lines
+                  end at scores. Each becomes a <b>foreign key</b> in SQL.
+                </p>
+                <p>
+                  Read <code>player_id INTEGER NOT NULL REFERENCES players(id)</code> as “Supply a whole number
+                  that matches an existing player ID.” Find the line that makes the other link.
+                </p>
+              </div>
+              <figure data-picture="references"></figure>
+            </div>
+            <div class="run">
+              <textarea spellcheck="false" aria-label="Create scores">CREATE TABLE scores (
+  id INTEGER PRIMARY KEY,
+  player_id INTEGER NOT NULL REFERENCES players(id),
+  game_id INTEGER NOT NULL REFERENCES games(id),
+  points INTEGER NOT NULL
+    CHECK(typeof(points) = 'integer' AND points &gt;= 0)
+);
+SELECT "from", "table", "to"
+FROM pragma_foreign_key_list('scores');</textarea>
+            </div>
+            <p>
+              <b>Check</b> · The result lists two links. Read across from a field in scores to the table and
+              key it refers to. Why can’t the points field identify a play?
+            </p>
+            <details id="change-link">
+              <summary>What if the line points to the wrong table?</summary>
+              <section>
+                <p>
+                  Try this in the <b>browser box above</b>. Each run creates an empty scores table so it’s safe
+                  to experiment.
+                </p>
+                <ol>
+                  <li>
+                    On the <code>game_id</code> line, replace <code>REFERENCES games(id)</code> with
+                    <code>REFERENCES players(id)</code>. Run it. Which two fields now point to players?
+                  </li>
+                  <li>
+                    Remove just that second <code>REFERENCES players(id)</code>. Keep the comma. Run again. How
+                    many links remain?
+                  </li>
+                  <li>Choose <b>Reset example</b> and run again. Trace each link back to the ERD.</li>
+                </ol>
+                <p class="principle">
+                  A field can still hold an ID after its link is removed. Check where each link points, even if
+                  the SQL runs successfully.
+                </p>
+              </section>
+            </details>
+            <p>
+              SQLite needs foreign key checks switched on for each connection. This practice does that for you.
+              <a href="#vscode">Check it in VS Code too</a>.
+            </p>
+            <details class="sql-practice" id="sql-links">
+              <summary>Practise with SQL · Check both links</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#protect">Lab · Protect a link ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. How can you check that
+                  SQLite knows about both lines on the ERD? Use a SELECT so Query Editor shows the links.
+                </p>
+                <pre class="practice-code">SELECT "from", "table", "to"
+FROM pragma_foreign_key_list('scores');</pre>
+                <p>
+                  <b>Try it</b> · Read across from <code>from</code> to <code>table</code> and <code>to</code>.
+                  Then replace <code>'scores'</code> with <code>'games'</code>. Why is its list different?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      In scores, player_id points to players.id and game_id points to games.id. Games has no
+                      foreign keys of its own. The link to games is stored in scores.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#records">Next · Add the first records →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Records -->
+        <details data-chapter id="records">
+          <summary><span>04</span>Add records in the right order</summary>
+          <section>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#dictionary" target="_blank" rel="noopener" aria-label="Defaults (design guide, new tab)">Defaults ↗</a>
+              <a href="design.html#predictions" target="_blank" rel="noopener" aria-label="Testing limits (design guide, new tab)">Testing limits ↗</a>
+            </div>
+            <div class="illustrated">
+              <div>
+                <p>
+                  A score needs an existing player and game. Add them first. Match the fields after
+                  <code>INSERT INTO</code> to the values below them in order. Put text in single quotes.
+                </p>
+              </div>
+              <figure data-picture="insert"></figure>
+            </div>
+            <div class="run">
+              <textarea spellcheck="false" aria-label="Add players and games">INSERT INTO players (id, alias, credits)
+VALUES (1,'Nova',3), (2,'Pip',8);
+
+INSERT INTO players (id, alias)
+VALUES (3,'Echo');
+
+INSERT INTO games (id, title, price)
+VALUES (10,'Orbit',1.50), (20,'Drift',2.00);
+
+SELECT * FROM players;
+SELECT * FROM games;</textarea>
+            </div>
+            <p>
+              <b>Check</b> · What balance did Echo get? Find the rule in <a href="#players">step 1</a> that
+              decided it. Change Nova’s 3 to 20, then 21. Predict each result before running it.
+            </p>
+            <details class="sql-practice" id="sql-records">
+              <summary>Practise with SQL · What if we leave out credits?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#insert">Lab · Add a record ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. The larger file already
+                  contains Echo. Give a new player a card. What balance will SQLite supply? Run the INSERT
+                  once, then the SELECT.
+                </p>
+                <pre class="practice-code">INSERT INTO players (alias)
+VALUES ('TrialFox');
+
+SELECT id, alias, credits
+FROM players WHERE alias = 'TrialFox';</pre>
+                <p><b>Try it</b> · Run just the SELECT again. How many matching accounts do you see?</p>
+                <p>
+                  Check with <a href="design.html#count-rows">COUNT(*)</a>. This aggregate function returns one
+                  number for all the rows that match the condition.
+                </p>
+                <pre class="practice-code">SELECT COUNT(*) FROM players
+WHERE alias = 'TrialFox';</pre>
+                <p>
+                  When you finish, close the practice copy and take a fresh one to restore the original four
+                  players.
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      TrialFox gets one ID and the default balance of 0. SELECT reads the same row each time. A
+                      second INSERT with that name would break the unique alias rule.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#join">Next · Follow the links →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Join -->
+        <details data-chapter id="join">
+          <summary><span>05</span>Check a play and try a broken link</summary>
+          <section>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#trace-play" target="_blank" rel="noopener" aria-label="Trace a play (design guide, new tab)">Trace a play ↗</a>
+              <a href="design.html#key-test" target="_blank" rel="noopener" aria-label="A missing ID (design guide, new tab)">A missing ID ↗</a>
+            </div>
+            <div class="illustrated">
+              <div>
+                <p>
+                  A play records player 1, game 20 and 70 points. How can staff see the name and game title?
+                  Save the score, then follow the two lines on your ERD.
+                </p>
+              </div>
+              <figure data-picture="joined"></figure>
+            </div>
+            <ol class="pathway">
+              <li><b>FROM scores</b>Start with the play.</li>
+              <li><b>JOIN players</b>Match the player ID to a name.</li>
+              <li><b>JOIN games</b>Match the game ID to a title.</li>
+            </ol>
+            <p><code>ON</code> names the fields that must match. Point to each pair before you run the query.</p>
+            <div class="run">
+              <textarea spellcheck="false" aria-label="Record a play and join the tables">INSERT INTO scores (id, player_id, game_id, points)
+VALUES (3, 1, 20, 70);
+
+SELECT players.alias, games.title, scores.points
+FROM scores
+JOIN players ON scores.player_id = players.id
+JOIN games ON scores.game_id = games.id;</textarea>
+            </div>
+            <p>
+              <b>Check</b> · Look for Nova, Drift and 70. Change the player ID from 1 to 99 and run again.
+              Which rule stops the play? Try an ID from <a href="#records">step 4</a> to fix it.
+            </p>
+            <details>
+              <summary>What does the error mean?</summary>
+              <section>
+                <dl>
+                  <dt>FOREIGN KEY constraint failed</dt>
+                  <dd>A linked record is missing. Compare both IDs with the player and game records.</dd>
+                  <dt>CHECK constraint failed</dt>
+                  <dd>Compare the value with the rule in brackets. Check its type and range.</dd>
+                  <dt>UNIQUE constraint failed</dt>
+                  <dd>Check whether a key or another unique value is already used.</dd>
+                  <dt>Syntax error</dt>
+                  <dd>Look just before the word in the message. Check commas, brackets and quotes.</dd>
+                </dl>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-join">
+              <summary>Practise with SQL · Who played Drift?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#join">Lab · Join tables ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. Use the six saved
+                  plays. Find the two matching pairs of fields in the JOIN lines before you run this.
+                </p>
+                <pre class="practice-code">SELECT players.alias, games.title, scores.points
+FROM scores
+JOIN players ON scores.player_id = players.id
+JOIN games ON scores.game_id = games.id
+WHERE games.title = 'Drift'
+ORDER BY scores.points DESC;</pre>
+                <p>
+                  <b>Try it</b> · Switch to Orbit. Can you put the lowest score first? Look at
+                  <a href="practice.html#filter">sorting in the lab</a> if you need a clue.
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Drift shows Nova, then Pip. Orbit in ascending order shows Nova (80), Echo (90) and Pip
+                      (100). The same two links work for either game.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#vscode">Next · Build in VS Code →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Vscode -->
+        <details data-chapter id="vscode">
+          <summary><span>06</span>Repeat in VS Code, then build your own</summary>
+          <section>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#own" target="_blank" rel="noopener" aria-label="Your design checklist (design guide, new tab)">Your design checklist ↗</a>
+              <a href="design.html#screens" target="_blank" rel="noopener" aria-label="Form and report sketches (design guide, new tab)">Form and report sketches ↗</a>
+            </div>
+            <div class="illustrated">
+              <div>
+                <h3>Which file will remember a new score?</h3>
+                <p>
+                  VS Code is the workspace. SQLite3 Editor lets you open a database and run instructions.
+                  Saving a SQL file alone does not run them.
+                </p>
+              </div>
+              <figure data-picture="files"></figure>
+            </div>
+            <ol class="pathway">
+              <li><b>SQL file · .sql</b>Instructions you can read, edit and run</li>
+              <li><b>Database · .db</b>Saved tables, rows, rules and views</li>
+              <li><b>Query result</b>What your SELECT shows this time</li>
+            </ol>
+
+            <h3>Make the practice database on your computer</h3>
+            <p>
+              Close <code>arcade-practice.db</code> if it’s open. Start a new, empty
+              <code>arcade-trial.db</code> in VS Code. <button data-editor="query">Show me how to run
+              SQL</button>
+            </p>
+            <ol>
+              <li>
+                <a href="guide/arcade-trial.sql" download>Download the five practice steps</a>. Copy the SQL
+                into Query Editor below the line that names your database.
+              </li>
+              <li>
+                Run the first two statements separately. Check you see <b>1</b> for foreign keys. Repeat this
+                check when you reopen the database.
+              </li>
+              <li>
+                Continue one statement at a time with <b>Execute</b> or <b>Shift + Enter</b>. If a table
+                already exists, check which steps you’ve done before continuing.
+              </li>
+              <li>
+                Reopen the database. Run just the last SELECT with its JOIN lines. Look for <b>Nova, Drift,
+                70</b>. Add another play using the form and check again.
+              </li>
+            </ol>
+
+            <h3>Does it survive closing the editor?</h3>
+            <button data-editor="forms">Show me the record controls</button>
+            <ol>
+              <li>
+                Choose an unused screen name such as Kite. In the players form, add that alias with 4 credits.
+                Confirm the change.
+              </li>
+              <li>Find the new record. Note its ID. Change the credits to 6, save and close the database.</li>
+              <li>
+                Reopen the same file. Check foreign keys again. Use the ID to find the record. Which balance do
+                you expect?
+              </li>
+              <li>
+                Remove only your temporary player. Search again to check the deletion. Leave the other rows
+                intact.
+              </li>
+            </ol>
+            <p class="principle">
+              <b>What survives?</b> The browser recreates the examples on each run. Saved changes stay in your
+              VS Code database. Reopen the file and run a SELECT to check your work.
+            </p>
+            <aside>
+              <b>Now use your own design</b>
+              <p>
+                Open a separate <code>events.db</code>. Start with one table that needs no other records. Build
+                it from your dictionary, test a rule and check the fields against your ERD. Save the working
+                SQL in <code>structure.sql</code>.
+              </p>
+            </aside>
+            <div class="actions">
+              <a class="primary" href="assignment.html#client-build">Back to Project guide · Build your events database →</a>
+              <a href="practice.html#protect">Practise foreign keys</a>
+            </div>
+          </section>
+        </details>
+      </div>
+      <footer>
+        <span>Level 2 Digital · H/618/3678 · 2026–27</span>
+        <a href="Digital%20Collective%20-%20Database%20assignment%20brief.pdf">Print brief (PDF)</a>
+      </footer>
+    </main>
+    <script src="guide/common.js"></script>
+    <script src="guide/figures.js"></script>
+    <script src="guide/engine.js"></script>
+    <script src="guide/sql-runner.js"></script>
+    <script src="guide/build.js"></script>
+    <script src="guide/editor-help.js"></script>
+  </body>
+</html>

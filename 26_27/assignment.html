@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project guide · Hampshire Digital Collective</title>
+    <link rel="stylesheet" href="guide/css/common.css">
+    <link rel="stylesheet" href="guide/css/components.css">
+    <link rel="stylesheet" href="guide/css/print.css" media="print">
+  </head>
+  <body class="assignment">
+    <a href="#content" class="skip">Skip to content</a>
+    <main>
+      <!-- Shared navigation. Edit teacher_26_27/navigation.html and run package.py. -->
+      <nav aria-label="Project">
+        <div class="links">
+          <a href="index.html">Brief</a>
+          <a href="assignment.html" aria-current="page">Project guide</a>
+          <a href="design.html">DB concepts</a>
+          <a href="build.html">Build guide</a>
+          <a href="practice.html">SQLite lab</a>
+          <a href="client-datasheet.html">Client data</a>
+        </div>
+        <div class="display" role="group" aria-label="Display settings">
+          <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </g>
+            </svg>
+          </button>
+          <button id="tintButton" type="button" aria-label="Screen tint" aria-expanded="false" aria-controls="tintPanel" title="Screen tint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5C10 6 4.8 11.2 4.8 14.7a7.2 7.2 0 0 0 14.4 0C19.2 11.2 14 6 12 2.5Z" fill="var(--wash,none)"/>
+              <path d="M8.4 15a3.6 3.6 0 0 0 3 3.5"/>
+            </svg>
+          </button>
+          <div id="tintPanel" role="group" aria-label="Choose a screen tint" hidden>
+            <div class="tintTitle"><b>Screen tint</b><button type="button" id="clearTint">Clear</button></div>
+            <div class="swatches"></div>
+            <label for="strength">Strength <output id="level" for="strength"></output></label>
+            <input id="strength" type="range" min="10" max="100" step="5" value="50">
+          </div>
+          <span class="typeSize">
+            <button id="smaller" type="button" aria-label="Decrease text size" title="Smaller text"><span aria-hidden="true">A</span></button>
+            <button id="normal" type="button" aria-label="Reset text size" title="Reset text size">100%</button>
+            <button id="bigger" type="button" aria-label="Increase text size" title="Larger text"><span aria-hidden="true">A</span></button>
+          </span>
+        </div>
+      </nav>
+
+      <div id="content">
+        <header>
+          <div>Hampshire Digital Collective · Project guide</div>
+          <h1>Work through the project</h1>
+          <p>
+            Open one stage at a time. If you missed a lesson, start with the first piece of evidence missing
+            from your files.
+          </p>
+        </header>
+        <div class="actions">
+          <a class="primary" download href="write-up.docx">Get the write-up questions (Word)</a>
+          <a href="client-datasheet.html#files">Get the data</a>
+          <a href="practice.html">Open the lab</a>
+        </div>
+        <div class="ticks">
+          <progress aria-label="Project progress"></progress>
+          <b id="progress" aria-live="polite"></b>
+        </div>
+        <small>Ticks are reminders on this browser. Keep your files as your record of progress.</small>
+
+        <!-- Start -->
+        <details data-chapter id="start">
+          <summary><span>01</span>Start here</summary>
+          <section>
+            <div class="eyebrow">Week 1 · AC 1.1–1.3</div>
+            <p>
+              Read the <a href="index.html">client brief</a>. Make a folder for your own work. Save a copy of
+              the <a download href="write-up.docx">Word template</a> there.
+            </p>
+            <p>
+              Use your definitions and <code>data.db</code> if you’ve already started. The first two sections
+              of DB concepts also work in the browser.
+            </p>
+            <div class="actions">
+              <a class="primary" href="design.html#basics">Start with DB concepts · 01–02 →</a>
+            </div>
+
+            <h3 id="first-notes">What did you find?</h3>
+            <p>
+              Which field would staff check to see if a player can afford a race? Explain how they find the
+              right record. Use your notes to help with 1.1. Try the <a href="practice.html#tables">SQLite
+              lab</a> for more practice.
+            </p>
+            <details id="arcade-practice" class="sql-practice">
+              <summary>Practise with SQL · Open the arcade in VS Code</summary>
+              <section>
+                <p>
+                  <b>Optional practice</b> · Try a question in the browser lab, then change the SQL in VS Code.
+                  You only hand in your events work.
+                </p>
+                <div class="actions">
+                  <a class="primary" href="guide/arcade.db" download="arcade-practice.db">Download arcade.db ↓</a>
+                  <button data-editor="open">Help opening the file</button>
+                  <a href="practice.html#tables">Lab · Read a table ↗</a>
+                </div>
+                <ol>
+                  <li>
+                    Move the download to your practice folder. If it’s called <code>arcade.db</code>, rename it
+                    to <b>arcade-practice.db</b>. Leave the original in the guide folder untouched.
+                  </li>
+                  <li>
+                    In VS Code, open the copy with <b>SQLite3 Editor by yy0931</b>. If needed, right-click the
+                    file and choose <b>Open With…</b>.
+                  </li>
+                  <li>
+                    Choose <b>Query Editor</b>. Keep the first line and check it names your practice copy.
+                    Paste the SQL below that line. Choose <b>Execute</b> above one statement at a time.
+                  </li>
+                </ol>
+                <p>
+                  How many players have credits left? <code>SELECT</code> picks the fields to show.
+                  <code>FROM</code> names the table.
+                </p>
+                <pre class="practice-code">SELECT alias, credits
+FROM players;</pre>
+                <p>
+                  <b>Try it</b> · Add <code>id,</code> before <code>alias</code>. Which ID belongs to the
+                  player with no credits?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your first result</summary>
+                  <section>
+                    <p>
+                      Four players appear. Three have credits left. Neo has zero credits and ID 4. If there is
+                      no players table, check you opened the downloaded copy.
+                    </p>
+                  </section>
+                </details>
+                <p>
+                  <b>Keep the original safe.</b> The lab resets on each run. VS Code keeps your changes. For a
+                  fresh start, close the file and repeat step 1. If the download is blocked, copy
+                  <code>guide/arcade.db</code> from the extracted folder instead.
+                </p>
+                <p>
+                  The practice file has six plays in <code>scores</code>, including the three from the design
+                  guide. The <a href="build.html#vscode">build from scratch</a> and
+                  <a href="practice.html#import">CSV import</a> each start with their own empty file. Keep
+                  <code>events.db</code> for the client.
+                </p>
+              </section>
+            </details>
+            <div class="illustrated">
+              <div>
+                <h3>Why use a database?</h3>
+                <p>
+                  Nova taps a card. Staff need to find the right account, check the balance and record the
+                  play. What would happen if two machines used different copies of the balance?
+                </p>
+                <p>
+                  A <dfn>database</dfn> organises records so people can find, change and combine information. A
+                  spreadsheet works well for a quick list. A relational database lets several records refer to
+                  the same fact and uses rules to check changes.
+                </p>
+              </div>
+              <figure data-picture="balance"></figure>
+            </div>
+            <p>
+              Think of a library loan or a phone repair. Who needs to look something up? Which fact could go
+              out of date?
+            </p>
+
+            <h3>Which tool does what?</h3>
+            <ol class="pathway">
+              <li><b>SQLite3 Editor</b>Where you enter a request in VS Code</li>
+              <li><b>SQL</b>The language you use to write it</li>
+              <li><b>SQLite</b>The engine that runs it on the database</li>
+            </ol>
+            <dl class="facts">
+              <dt>Enter</dt>
+              <dd>A <dfn>form</dfn> helps staff add or change a record. Validation rules check the values.</dd>
+              <dt>Find</dt>
+              <dd>
+                A <dfn>query</dfn> retrieves or calculates results. Sorting puts them in order. An
+                <dfn>index</dfn> helps SQLite find a matching value, like a library barcode, without scanning
+                every row. It takes space and extra work to maintain.
+              </dd>
+              <dt>Present</dt>
+              <dd>
+                A <dfn>report</dfn> shows selected information for a reader. A cashier needs a balance. A
+                manager might want totals for a week.
+              </dd>
+            </dl>
+
+            <h3>Can a play count tell us why people left?</h3>
+            <p>
+              The arcade wants to know why a machine is getting less use. Which of these sources could answer
+              that question?
+            </p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>What it could tell us</th>
+                    <th>What could we miss?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Read last month’s play log</td>
+                    <td>How often each game was played</td>
+                    <td>Why people walked away</td>
+                  </tr>
+                  <tr>
+                    <td>Observe players after college</td>
+                    <td>How many leave the queue</td>
+                    <td>People who visit at other times</td>
+                  </tr>
+                  <tr>
+                    <td>Ask a focus group or send a questionnaire</td>
+                    <td>What people found frustrating</td>
+                    <td>People who stopped visiting</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <dfn>Primary data</dfn> is collected first-hand for your purpose. <dfn>Secondary data</dfn>
+              already exists, such as the old log or a published survey. A CSV is a file format. It cannot tell
+              you who collected the data or why.
+            </p>
+            <p class="principle">
+              Ask two questions. <b>Where did the data come from?</b> Then <b>what can it tell us?</b> Counts
+              are <dfn>quantitative</dfn>. Descriptions of experiences are <dfn>qualitative</dfn>. A survey can
+              collect both.
+            </p>
+            <p>
+              Consider time, cost and confidentiality. What personal information is really needed? Who can see
+              it and how long should it be kept? Check the
+              <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/">ICO
+              guide to data protection principles</a> for UK rules. Use fictional data for this project.
+            </p>
+            <p>Use your own examples in your answers. You can add to them as you build.</p>
+            <aside>
+              <b>Save your evidence</b>
+              <label class="task"><input type="checkbox" data-task="start0">Write-up 1.1–1.3 · Explain uses, tools and ways to collect data in your own words.</label>
+            </aside>
+            <div class="actions">
+              <a href="#design">Next · Design →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Design -->
+        <details data-chapter id="design">
+          <summary><span>02</span>Design</summary>
+          <section>
+            <div class="eyebrow">Week 2 · AC 2.1 and 2.3</div>
+            <div class="illustrated">
+              <div>
+                <h3>Design in brief</h3>
+                <p>
+                  Start at 03 for data types and the arcade card. If you’ve done those,
+                  <a href="design.html#decisions">resume at 05</a>. Return here after 08.
+                </p>
+                <ul>
+                  <li>
+                    <a href="design.html#decisions">Identify the entities</a> — the different types of thing
+                    staff need to keep records about. Start with a table for each.
+                  </li>
+                  <li>
+                    Choose the fields that describe each thing. Decide what <a href="design.html#types">type of
+                    data</a> each field holds.
+                  </li>
+                  <li>
+                    <a href="design.html#copies">Avoid repeating the same facts</a>. Store them once and use
+                    <a href="design.html#keys">primary and foreign keys</a> to link the tables. This is part of
+                    <b>normalisation</b>.
+                  </li>
+                </ul>
+              </div>
+              <figure data-picture="project"></figure>
+            </div>
+            <div class="actions">
+              <a class="primary" href="design.html#types">DB concepts · 03–08 →</a>
+              <a href="design.html#example">See a worked ERD</a>
+              <a href="erd.html">Draw your ERD</a>
+            </div>
+
+            <h3 id="design-checklist">Apply your design to the client brief</h3>
+            <p>
+              Open <a href="client-datasheet.html#files">both client files</a>. Keep the originals unchanged.
+              Use the <a href="design.html#own">design questions</a> to work out what one row in each of your
+              tables represents.
+            </p>
+            <details>
+              <summary>Draw an entity relationship diagram (ERD)</summary>
+              <section>
+                <div class="design-help">
+                  <strong>DB concepts</strong>
+                  <a href="design.html#example" target="_blank" rel="noopener" aria-label="Reading an ERD (design guide, new tab)">Reading an ERD ↗</a>
+                  <a href="design.html#relationships" target="_blank" rel="noopener" aria-label="Which end is “many”? (design guide, new tab)">Which end is “many”? ↗</a>
+                </div>
+                <p>
+                  Use Visio or the <a href="erd.html">browser editor</a>. Draw a box per table. Show the
+                  fields, data types, primary keys (PK) and foreign keys (FK). Join matching keys and label how
+                  many records can match at each end.
+                </p>
+                <p>
+                  Trace an example through your diagram in both directions. Where can one record match many?
+                  How does your design handle a many-to-many relationship?
+                </p>
+                <p>
+                  Save an editable copy. In the browser editor, use <b>Save JSON</b> to continue later and
+                  <b>Save PNG</b> for your write-up.
+                </p>
+              </section>
+            </details>
+            <details>
+              <summary>Write a data dictionary</summary>
+              <section>
+                <p>
+                  See the <a href="design.html#dictionary">worked dictionary</a>,
+                  <a href="design.html#screens">screen sketches</a> and <a href="design.html#predictions">test
+                  examples</a>. Describe each field using a row in your dictionary. Include purpose, type, key,
+                  required values, validation, useful defaults, length and format where relevant.
+                </p>
+                <div class="scroll">
+                  <table>
+                    <tr>
+                      <th>Arcade field</th>
+                      <th>Type</th>
+                      <th>Rules</th>
+                      <th>Reason</th>
+                    </tr>
+                    <tr>
+                      <td>alias</td>
+                      <td>TEXT</td>
+                      <td>Required, unique, 2–12 characters</td>
+                      <td>Players need distinct names that fit on screen.</td>
+                    </tr>
+                  </table>
+                </div>
+                <p>
+                  Check presence, allowed values, range and format. A default fills a value when the field is
+                  omitted. What would be misleading to fill automatically?
+                </p>
+                <p>
+                  SQLite can hold dates as text such as 2026-08-12. INTEGER suits whole numbers, REAL suits
+                  measured values with fractions. TEXT preserves leading zeroes. SQLite does not enforce a
+                  length just because you write VARCHAR(12). Use a length check where needed.
+                </p>
+              </section>
+            </details>
+            <details>
+              <summary>Sketch the screens and plan tests</summary>
+              <section>
+                <div class="design-help">
+                  <strong>DB concepts</strong>
+                  <a href="design.html#screens" target="_blank" rel="noopener" aria-label="Form and report sketches (design guide, new tab)">Form and report sketches ↗</a>
+                  <a href="design.html#predictions" target="_blank" rel="noopener" aria-label="Test data and predictions (design guide, new tab)">Test data and predictions ↗</a>
+                </div>
+                <p>
+                  Sketch how staff will enter and find records. Label the controls and show how to move between
+                  tasks. Include a short instruction for a first-time user.
+                </p>
+                <p>
+                  Sketch the headings and order of the three reports. Check the
+                  <a href="client-datasheet.html#reports">reader and purpose</a> for each one.
+                </p>
+                <p>
+                  Start the <b>Test plan and results</b> table in section 2.3 of your write-up. Fill in the
+                  first three columns now. Describe each test, choose the data and predict what should happen.
+                  Include valid, invalid and boundary values. <a href="design.html#predictions">See a test
+                  plan</a> and <a href="#log-example">the completed log</a>.
+                </p>
+              </section>
+            </details>
+            <aside>
+              <b>Save your evidence</b>
+              <label class="task"><input type="checkbox" data-task="design0">Write-up 2.1 · ERD, data dictionary, design choices and sketches.</label>
+              <label class="task"><input type="checkbox" data-task="design1">Write-up 2.3 · Test inputs and expected results.</label>
+            </aside>
+            <div class="actions">
+              <a href="#build">Next · Build →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Build -->
+        <details data-chapter id="build">
+          <summary><span>03</span>Build</summary>
+          <section>
+            <div class="eyebrow">Week 3 · AC 2.2</div>
+            <div class="illustrated">
+              <div>
+                <p>
+                  Build a small practice database first. Follow the arcade ERD from an empty database to a
+                  working query. Then use your own design in VS Code.
+                </p>
+              </div>
+              <figure data-picture="files"></figure>
+            </div>
+            <div class="actions">
+              <a class="primary" href="build.html">Build guide · Practise with the arcade →</a>
+              <a href="build.html#vscode">Practise in VS Code</a>
+            </div>
+
+            <h3 id="client-build">Build your events database</h3>
+            <p>Switch to your own ERD and data dictionary. Keep the arcade files in your practice folder.</p>
+            <details id="setup">
+              <summary>1 · Create a database and run SQL</summary>
+              <section>
+                <ol>
+                  <li>
+                    In your project folder, create <code>events.db</code>. Open it in VS Code with
+                    <a href="https://marketplace.visualstudio.com/items?itemName=yy0931.vscode-sqlite3-editor">SQLite3
+                    Editor by yy0931</a>.
+                  </li>
+                  <li>
+                    Choose <b>Query Editor</b>. Keep the first line and check it names <b>events.db</b>. Try
+                    <code>SELECT 2 + 3;</code> on the next line. Choose <b>Execute</b> and look for 5.
+                  </li>
+                  <li>
+                    Keep the SQL that creates your tables in <code>structure.sql</code>. Save report queries
+                    and views in <code>queries.sql</code>.
+                  </li>
+                </ol>
+                <button data-editor="query">Show me how to run a statement</button>
+              </section>
+            </details>
+            <details>
+              <summary>2 · Build and check the links</summary>
+              <section>
+                <div class="design-help">
+                  <strong>DB concepts</strong>
+                  <a href="design.html#keys" target="_blank" rel="noopener" aria-label="Primary and foreign keys (design guide, new tab)">Primary and foreign keys ↗</a>
+                  <a href="design.html#dictionary" target="_blank" rel="noopener" aria-label="Field rules and defaults (design guide, new tab)">Field rules and defaults ↗</a>
+                </div>
+                <p>
+                  Start with a table that needs no links to other tables. Turn each field in your dictionary
+                  into a <a href="build.html#players">field definition</a>. Check <b>Schema</b> against your
+                  ERD after creating each table.
+                </p>
+                <details>
+                  <summary>How can I combine rules on a field?</summary>
+                  <section>
+                    <p>
+                      In this arcade example a game can have several levels. Find the rules that apply to
+                      difficulty. The last rule applies to a pair of fields.
+                    </p>
+                    <pre>CREATE TABLE levels (
+  id INTEGER PRIMARY KEY,
+  game INTEGER NOT NULL REFERENCES games(id),
+  label TEXT NOT NULL CHECK(length(trim(label)) &gt; 0),
+  difficulty INTEGER NOT NULL DEFAULT 1
+    CHECK(typeof(difficulty) = 'integer'
+          AND difficulty BETWEEN 1 AND 3),
+  UNIQUE(game, label)
+);</pre>
+                    <p>
+                      Here a game cannot reuse a level name. What would change if only the label had to be
+                      unique? <a href="practice.html#rules">Try a validation rule</a>.
+                    </p>
+                    <p>
+                      In SQLite, NOT NULL alone still allows empty text. A CHECK can allow NULL unless you
+                      explicitly rule it out.
+                    </p>
+                  </section>
+                </details>
+                <p>
+                  <b>Will SQLite reject a broken link?</b> Switch on foreign key checks before adding records.
+                  Run these statements separately, outside a transaction. Check again each time you reopen the
+                  database.
+                </p>
+                <pre>PRAGMA foreign_keys = ON;
+SELECT * FROM pragma_foreign_keys;</pre>
+                <p>
+                  Look for <b>1</b>. Test a valid link and a missing ID in the form on a copy.
+                  <a href="practice.html#protect">See what should happen</a>.
+                </p>
+                <p>
+                  Check for existing broken links with <code>SELECT * FROM pragma_foreign_key_check;</code> If
+                  the result is empty, SQLite found no broken links.
+                </p>
+                <p>
+                  Wrong link? <a href="build.html#change-link">Practise changing and removing a link</a>. On a
+                  backup copy, edit the reference in the schema tools and test again. Update
+                  <b>structure.sql</b> to match.
+                </p>
+              </section>
+            </details>
+            <details id="import-files">
+              <summary>3 · Import the CSV files and clean the data</summary>
+              <section>
+                <div class="design-help">
+                  <strong>DB concepts</strong>
+                  <a href="design.html#decisions" target="_blank" rel="noopener" aria-label="Which facts belong together? (design guide, new tab)">Which facts belong together? ↗</a>
+                  <a href="design.html#meaning" target="_blank" rel="noopener" aria-label="Normalisation (design guide, new tab)">Normalisation ↗</a>
+                </div>
+                <div class="illustrated">
+                  <div>
+                    <h3>How can one row belong in two tables?</h3>
+                    <p>
+                      A CSV is a text file with values separated by commas. One line in the arcade file tells
+                      us about both a player and a play. Jet scored 60 twice. How do we keep both plays without
+                      adding Jet twice?
+                    </p>
+                    <div class="actions">
+                      <a class="primary" href="practice.html#import">Follow the CSV into two tables →</a>
+                    </div>
+                  </div>
+                  <figure data-picture="import"></figure>
+                </div>
+                <details>
+                  <summary>Try the same import in VS Code</summary>
+                  <section>
+                    <p>
+                      Download the <a download href="guide/import-practice.sql">practice SQL</a> and
+                      <a download href="guide/arcade-plays.csv">four-row CSV</a>. Start with an empty
+                      <code>import-trial.db</code>. Run the SQL one statement at a time. Pause at STOP to
+                      import the CSV into <b>raw_plays</b>.
+                    </p>
+                    <button data-editor="csv">Show me the import controls</button>
+                    <p>
+                      Continue the script. Look for two players and three plays. Can you find both of Jet’s
+                      scores by play ID?
+                    </p>
+                  </section>
+                </details>
+
+                <h3>Now use the client files</h3>
+                <ol>
+                  <li>
+                    <b>Keep the originals.</b> Back up your database. Open
+                    <a href="client-datasheet.html#files">both CSV files and the correction rules</a>. Compare
+                    each file’s headings, order and types with your design.
+                  </li>
+                  <li>
+                    <b>Import a copy.</b> Make a spare table for each file using text fields that match its
+                    headings. In <b>Other Tools…</b> choose CSV import. Check the destination, commas and
+                    heading row before confirming.
+                  </li>
+                  <li>
+                    <b>Preview your corrections.</b> Use SELECT to see the values you plan to keep. Which
+                    fields together identify a booking? Check every field before removing a duplicate.
+                    <code>TRIM</code> removes spaces at either end. <code>NULLIF(TRIM(value), '')</code> turns
+                    blank text into NULL. Replace <code>value</code> with your field name.
+                  </li>
+                  <li>
+                    <b>Move the checked data.</b> Use <code>INSERT INTO … SELECT</code> as in the
+                    <a href="practice.html#import">arcade example</a>. Fill the tables other records refer to
+                    first. Keep the raw copies separately from your final database.
+                  </li>
+                </ol>
+                <p class="principle">
+                  <b>Write-up 2.2</b> · Compare totals and trace a sample record back to each file. Show a
+                  correction, explain why you made it and account for any difference in the totals.
+                </p>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-clean">
+              <summary>Practise with SQL · Do we really have four games?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#clean">Lab · Clean titles ↗</a>
+                  <a download href="guide/arcade-import.csv">Titles CSV ↓</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. The table raw_games
+                  holds four imported titles. The quotes make spare spaces visible.
+                </p>
+                <pre class="practice-code">SELECT quote(title) AS original, TRIM(title) AS tidy
+FROM raw_games;</pre>
+                <p>
+                  <b>Try it</b> · Compare both columns. How many different titles should remain? Try the query
+                  below with and without TRIM.
+                </p>
+                <pre class="practice-code">SELECT DISTINCT TRIM(title) AS title
+FROM raw_games;</pre>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Orbit appears three times, once with spaces. TRIM removes the spaces before DISTINCT
+                      compares titles. You should see just Orbit and Drift. The original rows are unchanged.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <details>
+              <summary>4 · Use and test the forms</summary>
+              <section>
+                <div class="design-help">
+                  <strong>DB concepts</strong>
+                  <a href="design.html#screens" target="_blank" rel="noopener" aria-label="Try a form (design guide, new tab)">Try a form ↗</a>
+                  <a href="design.html#rules" target="_blank" rel="noopener" aria-label="Validation rules (design guide, new tab)">Validation rules ↗</a>
+                </div>
+                <p>
+                  Compare the form with your sketch. Check field labels, defaults and linked choices. Adapt the
+                  controls or layout where possible. Explain any limits you find.
+                </p>
+                <p>
+                  On a copy, add a temporary record. Find it, edit a value and check it after reopening. Try an
+                  invalid value. Finally, delete just the temporary record and check it has gone.
+                </p>
+                <button data-editor="forms">Show me the record controls</button>
+                <p class="principle">
+                  <b>Write-up 2.2</b> · Label your screenshots to show staff how to move between tasks and save
+                  changes. Show what you customised and how validation worked. Refer back to these screenshots
+                  in your test log.
+                </p>
+              </section>
+            </details>
+            <p>
+              <a href="https://github.com/yy0931/sqlite3-editor#readme">Editor reference</a> ·
+              <a href="https://sqlite.org/foreignkeys.html">SQLite foreign keys</a> ·
+              <a href="https://sqlite.org/datatype3.html">Data types</a>
+            </p>
+            <aside>
+              <b>Save your evidence</b>
+              <label class="task"><input type="checkbox" data-task="build0">Save the populated .db and structure.sql.</label>
+              <label class="task"><input type="checkbox" data-task="build1">Write-up 2.2 · Import checks, corrections and annotated form evidence.</label>
+            </aside>
+            <div class="actions">
+              <a href="#report">Next · Report →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Report -->
+        <details data-chapter id="report">
+          <summary><span>04</span>Report</summary>
+          <section>
+            <div class="eyebrow">Week 4 · AC 3.1</div>
+            <div class="illustrated">
+              <div>
+                <h3>What decision will the reader make?</h3>
+                <p>
+                  Two games have three plays each. The manager wants to promote the game that reached the most
+                  people. Does a repeat visit change the answer?
+                </p>
+                <div class="actions">
+                  <a class="primary" href="practice.html#audience">Build a report step by step →</a>
+                </div>
+              </div>
+              <figure data-picture="audience"></figure>
+            </div>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#trace-play" target="_blank" rel="noopener" aria-label="Follow a link (design guide, new tab)">Follow a link ↗</a>
+              <a href="design.html#screens" target="_blank" rel="noopener" aria-label="Report layout (design guide, new tab)">Report layout ↗</a>
+            </div>
+
+            <h3>Build the three client reports</h3>
+            <ol>
+              <li>
+                Choose a <a href="client-datasheet.html#reports">report request</a>. Decide what one row should
+                show. Work out a small example by hand.
+              </li>
+              <li>
+                Start with a SELECT. Add a <a href="practice.html#join">link</a>,
+                <a href="practice.html#filter">filter</a> or <a href="practice.html#groups">calculation</a> as
+                needed. Check each change against your example. Choose headings and a sort order that help the
+                reader.
+              </li>
+              <li>
+                Save the working query as a <a href="practice.html#views">view</a>. Reopen the database and run
+                it. Keep the SQL in <code>queries.sql</code> and capture the output. Repeat for the other two
+                reports.
+              </li>
+            </ol>
+            <button data-editor="view">Show me how to check a saved view</button>
+            <details>
+              <summary>Does COUNT include zero or a blank?</summary>
+              <section>
+                <p>Imagine three arcade tickets. A 1 means a prize was claimed. A 0 means it wasn’t.</p>
+                <div class="scroll">
+                  <table>
+                    <caption>Claimed values · 1, 0, 1</caption>
+                    <tr>
+                      <th>Calculation</th>
+                      <th>Result</th>
+                      <th>Why?</th>
+                    </tr>
+                    <tr>
+                      <td><code>COUNT(claimed)</code></td>
+                      <td>3</td>
+                      <td>All three tickets have a value, including 0.</td>
+                    </tr>
+                    <tr>
+                      <td><code>SUM(claimed)</code></td>
+                      <td>2</td>
+                      <td>Adding 1 + 0 + 1 counts the prizes claimed.</td>
+                    </tr>
+                  </table>
+                </div>
+                <p>
+                  COUNT(field) skips NULL. Empty text still counts. <a href="practice.html#ratings">See what a
+                  blank answer does to an average</a>.
+                </p>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-filter">
+              <summary>Practise with SQL · Who earns a badge?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#filter">Lab · Filter and sort ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. Players need at least
+                  80 points on Orbit (game 10). Should a score of exactly 80 count?
+                </p>
+                <pre class="practice-code">SELECT player_id, points
+FROM scores
+WHERE game_id = 10 AND points &gt;= 80
+ORDER BY points DESC;</pre>
+                <p>
+                  <b>Try it</b> · Change the comparison to <code>&gt;</code>. Which play disappears? Can you
+                  show only the qualifying plays for Drift (game 20) with a minimum of 70?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Orbit’s 80 disappears because it equals the limit. With a minimum of 70 on Drift, only
+                      player 1 qualifies. Both conditions must be true.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-groups">
+              <summary>Practise with SQL · Which game was played most?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#groups">Lab · Group results ↗</a>
+                  <a href="practice.html#audience">Lab · Count people ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. Each score is one play.
+                  Predict how many rows a report with one row per game will show.
+                </p>
+                <p>
+                  <code>GROUP BY</code> puts plays for the same game together.
+                  <a href="design.html#count-rows">COUNT(*)</a> counts the rows in each group. <code>AS
+                  plays</code> gives that count a heading.
+                </p>
+                <pre class="practice-code">SELECT game_id, COUNT(*) AS plays
+FROM scores
+GROUP BY game_id
+ORDER BY plays DESC;</pre>
+                <p>
+                  <b>Try it</b> · Add <code>, MAX(points) AS best</code> after <code>AS plays</code>. Which
+                  game had the most plays? Did it also have the highest score?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Game 10 has 3 plays and a best score of 100. Game 20 has 2 and 70. Game 30 has 1 and 60.
+                      A repeat visit would add a play without adding a new person.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-views">
+              <summary>Practise with SQL · Save a report for staff</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#views">Lab · Save a view ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. Staff need a price list
+                  they can filter. Create this view once. Then run the SELECT separately.
+                </p>
+                <pre class="practice-code">CREATE VIEW practice_prices AS
+SELECT title, price FROM games;
+
+SELECT * FROM practice_prices
+WHERE price &lt; 2 ORDER BY price;</pre>
+                <p>
+                  <b>Try it</b> · Change the filter to include £2. Run only the SELECT. Close and reopen the
+                  file, then try the SELECT again. What was saved?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Glitch and Orbit cost less than £2. Drift appears when £2 is included. The view saves the
+                      price list query. The filter belongs to the SELECT you ran afterwards. Use a fresh copy
+                      to repeat CREATE.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <details>
+              <summary>How can I change a saved report?</summary>
+              <section>
+                <p>
+                  A view stores a query. It reads the current data each time you use it. If a view already
+                  exists, save its working SQL, test a revised SELECT and edit the view definition using the
+                  editor’s schema tools. Check it still works after reopening the database.
+                </p>
+                <p>
+                  For a choice that changes each time, you can query a view with a filter. Practise that
+                  approach in the <a href="practice.html#views">arcade lab</a>.
+                </p>
+              </section>
+            </details>
+            <details>
+              <summary>How do I present findings?</summary>
+              <section>
+                <p>
+                  Looking for patterns across many records is a form of data mining. Think about what happens
+                  when the arcade automatically records every play. Would a busy machine always be the most
+                  popular if another was broken?
+                </p>
+                <p>
+                  Use titles, meaningful labels and figures. A screenshot is useful if the reader can see the
+                  headings and relevant rows. You could also export a result to a spreadsheet for a labelled
+                  chart. Keep personal details out of summary reports.
+                </p>
+                <p>
+                  Check a small sample against the original data. Which pattern stands out? What can the
+                  figures tell you, and what is uncertain?
+                </p>
+              </section>
+            </details>
+            <aside>
+              <b>Save your evidence</b>
+              <label class="task"><input type="checkbox" data-task="report0">Save queries.sql and the working views in your database.</label>
+              <label class="task"><input type="checkbox" data-task="report1">Write-up 3.1 · Show the SQL and output for each view. Explain your choices and use figures to support your recommendation.</label>
+            </aside>
+            <div class="actions">
+              <a href="#test">Next · Test →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Test -->
+        <details data-chapter id="test">
+          <summary><span>05</span>Test</summary>
+          <section>
+            <div class="eyebrow">Week 5 · AC 2.3</div>
+            <div class="design-help">
+              <strong>DB concepts</strong>
+              <a href="design.html#predictions" target="_blank" rel="noopener" aria-label="Predict test results (design guide, new tab)">Predict test results ↗</a>
+              <a href="design.html#key-test" target="_blank" rel="noopener" aria-label="Test a broken link (design guide, new tab)">Test a broken link ↗</a>
+            </div>
+            <div class="illustrated">
+              <div>
+                <p>
+                  Use the same <b>Test plan and results</b> table you started in section 2.3. Complete the last
+                  two columns as you test. Add rows as needed. Run tests on a copy to keep your original data
+                  safe.
+                </p>
+              </div>
+              <figure data-picture="test"></figure>
+            </div>
+            <ol>
+              <li>
+                Check each client requirement. Include validation, linked records, adding, reading, editing and
+                deleting, as well as the reports.
+              </li>
+              <li>
+                Use examples where you know the correct answer. Compare the actual result with your prediction.
+                An error can be a pass if rejection was expected.
+              </li>
+              <li>
+                Give someone a short task and your on-screen instructions. Watch them use a form and a report.
+                Ask what worked and where they hesitated.
+              </li>
+              <li>
+                Record the feedback and any changes. Repeat affected tests and keep the new result. Explain any
+                unresolved issues.
+              </li>
+            </ol>
+            <details id="log-example">
+              <summary>See a completed test log from the arcade</summary>
+              <section>
+                <p>
+                  The arcade allows up to 20 credits. The first three columns come from the
+                  <a href="design.html#predictions">original test plan</a>. The last two show what happened
+                  when staff tested an early version of the form.
+                </p>
+                <p>
+                  <b>Actual results</b> · What did you see? Did it match your prediction? <br><b>Action
+                  taken</b> · What did you change and what happened when you tried again?
+                </p>
+                <div class="scroll test-scroll" tabindex="0" role="region" aria-label="Completed test log">
+                  <table class="case-log">
+                    <caption>Completed test log · New player form</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Description</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Expected results</th>
+                        <th scope="col">Actual results</th>
+                        <th scope="col">Action taken</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Add a player with a typical balance.</td>
+                        <td>Sky, 5 credits</td>
+                        <td>Save Sky with 5 credits.</td>
+                        <td><b>Pass.</b> Sky has 5 credits.</td>
+                        <td>No change needed.</td>
+                      </tr>
+                      <tr>
+                        <td>Try the highest allowed balance.</td>
+                        <td>Jet, 20 credits</td>
+                        <td>Save Jet with 20 credits.</td>
+                        <td><b>Fail.</b> A CHECK error appears. Jet is missing.</td>
+                        <td>
+                          Changed <code>&lt; 20</code> to <code>&lt;= 20</code>. Tried again. Jet now has 20
+                          credits.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Try one credit over the limit.</td>
+                        <td>Fox, 21 credits</td>
+                        <td>Reject the entry. No account for Fox.</td>
+                        <td><b>Pass.</b> The form rejects 21. Fox is missing.</td>
+                        <td>Retested after the fix. The form still rejects 21.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Why did rejecting Jet count as a failure, but rejecting Fox count as a pass?</p>
+                <p>
+                  Keep the first result when you fix a problem. A rejected entry counts as a pass if that is
+                  what you predicted. Refer to an existing screenshot if it shows the result clearly.
+                </p>
+              </section>
+            </details>
+
+            <h3>Can somebody else use it?</h3>
+            <p>
+              Give a tester a task and your instructions. Let them try it without coaching. Watch where they
+              pause. Here is an example from an arcade trial.
+            </p>
+            <dl class="facts">
+              <dt>Task</dt>
+              <dd>Find Jet’s balance and open the price list.</dd>
+              <dt>Observation</dt>
+              <dd>The tester found Jet but opened the games table and read the game ID as a price.</dd>
+              <dt>Change</dt>
+              <dd>
+                Label the price column “Price (£)” in the saved report. Add the report name and opening steps
+                to the instructions.
+              </dd>
+              <dt>Retest</dt>
+              <dd>
+                The tester used the new instructions to find Drift’s price without help. Staff still need to
+                know where to open the report.
+              </dd>
+            </dl>
+            <p class="principle">
+              Keep the first observation alongside the change and the retest. Record what the person could do
+              and what still needs work. Use your existing test log.
+            </p>
+            <details class="sql-practice" id="sql-test">
+              <summary>Practise with SQL · Check one test card</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#insert">Lab · Insert ↗</a>
+                  <a href="practice.html#update">Lab · Update ↗</a>
+                  <a href="practice.html#delete">Lab · Delete ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. <b>Start with a fresh
+                  practice copy.</b> Add a test card. Run the SELECT and check that exactly one row matches
+                  before you change it.
+                </p>
+                <pre class="practice-code">INSERT INTO players (alias, credits)
+VALUES ('TestCard', 4);
+
+SELECT * FROM players WHERE alias = 'TestCard';</pre>
+                <p>
+                  <b>Try it</b> · Predict the balance after a top-up of 2. Run the UPDATE, then the SELECT
+                  above. Only when you have checked the test card, run DELETE. Repeat the SELECT.
+                </p>
+                <pre class="practice-code">UPDATE players SET credits = credits + 2
+WHERE alias = 'TestCard';
+
+DELETE FROM players WHERE alias = 'TestCard';</pre>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      The balance changes from 4 to 6. The last SELECT finds no TestCard. The players table
+                      still exists with the four original accounts. What would happen if the WHERE condition
+                      were missing?
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <p>
+              Need to try a change safely? Practise <a href="practice.html#update">editing</a> and
+              <a href="practice.html#delete">deleting</a> on a fresh copy of the arcade.
+            </p>
+            <aside>
+              <b>Save your evidence</b>
+              <label class="task"><input type="checkbox" data-task="test0">Write-up 2.3 · Actual results, user feedback, fixes and retests.</label>
+              <label class="task"><input type="checkbox" data-task="test1">Apply verified improvements to the hand-in files. Check they still match.</label>
+            </aside>
+            <div class="actions">
+              <a href="#review">Next · Review →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Review -->
+        <details data-chapter id="review">
+          <summary><span>06</span>Review</summary>
+          <section>
+            <div class="eyebrow">Week 6 · AC 4.1</div>
+            <div class="illustrated">
+              <div>
+                <h3>How strong is the evidence?</h3>
+                <p>
+                  In the <a href="#test">arcade usability test</a>, the tester found the right price after the
+                  instructions changed. That supports a claim about this task. One person trying one game tells
+                  us little about other users or a longer list.
+                </p>
+              </div>
+              <figure data-picture="review"></figure>
+            </div>
+            <ol class="pathway">
+              <li><b>Requirement</b>What did staff need?</li>
+              <li><b>Evidence</b>Which test or result shows how well it worked?</li>
+              <li><b>Judgement</b>What still limits it and what would help?</li>
+            </ol>
+            <p>
+              Read the <a href="index.html">brief</a> again. Compare the finished database with each staff task
+              and report request.
+            </p>
+            <ul>
+              <li>What works fully, partly or still needs work? Point to a test or output.</li>
+              <li>How easy and reliable was it for the person who tried it?</li>
+              <li>What limited your solution? Which improvement would help staff most, and why?</li>
+            </ul>
+            <aside>
+              <b>Save your evidence</b>
+              <label class="task"><input type="checkbox" data-task="review0">Write-up 4.1 · Review the requirements, strengths, constraints and improvements.</label>
+            </aside>
+            <div class="actions">
+              <a href="#finish">Next · Check your hand-in →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Finish -->
+        <details data-chapter id="finish">
+          <summary><span>07</span>Check your hand-in</summary>
+          <section>
+            <div class="eyebrow">Week 6 · Individual submission</div>
+            <div class="illustrated">
+              <div>
+                <p>
+                  Close your working database. Copy the submission files to a new folder. Open that copy to
+                  check it. Check the active database name and path. Open Query Editor from the copy, run a
+                  saved report and check a result you recognise.
+                </p>
+              </div>
+              <figure data-picture="submit"></figure>
+            </div>
+            <p>
+              Check the <a href="index.html#criteria">eight pass criteria</a> against your evidence. Keep an
+              extra copy of your work.
+            </p>
+            <aside>
+              <b>Save your evidence</b>
+              <label class="task"><input type="checkbox" data-task="finish0">Your .db opens with the correct records and three working reports.</label>
+              <label class="task"><input type="checkbox" data-task="finish1">Your .sql files contain your final structure, queries and view definitions.</label>
+              <label class="task"><input type="checkbox" data-task="finish2">Your write-up contains your designs, answers, reports, tests, feedback and review. Screenshots are readable.</label>
+              <label class="task"><input type="checkbox" data-task="finish3">Submit the files together using your teacher’s hand-in instructions.</label>
+            </aside>
+          </section>
+        </details>
+
+        <!-- Extend -->
+        <details data-chapter id="extend">
+          <summary><span>08</span>Optional extras</summary>
+          <section>
+            <div class="eyebrow">Only after the essentials work</div>
+            <p>
+              Choose a <a href="client-datasheet.html#extras">client idea</a>. What new information or rule
+              would it need? Which existing parts could you reuse?
+            </p>
+            <p>
+              Work on a copy. Sketch the change and consider what happens to the existing records. Would
+              separating preferences, venues or regions reduce repeated information? Explain your decision.
+            </p>
+            <p>
+              Try the new feature with test data, then rerun the original reports. You can describe a future
+              improvement in your review even if you do not build it.
+            </p>
+          </section>
+        </details>
+      </div>
+      <footer>
+        <span>Level 2 Digital · H/618/3678 · 2026–27</span>
+        <a href="Digital%20Collective%20-%20Database%20assignment%20brief.pdf">Print brief (PDF)</a>
+      </footer>
+    </main>
+    <script src="guide/common.js"></script>
+    <script src="guide/figures.js"></script>
+    <script src="guide/editor-help.js"></script>
+  </body>
+</html>

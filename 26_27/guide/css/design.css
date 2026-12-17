@@ -1,0 +1,630 @@
+/* Shared layouts within the concepts guide. */
+
+blockquote {
+  font-size: 1.12em;
+  max-width: var(--text-width);
+  margin: 0.7rem 0 1rem;
+  border-left: 4px solid var(--accent);
+  padding-inline: 1rem;
+  line-height: 1.6;
+}
+.found {
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: bold;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .found {
+    animation: spot 0.45s ease-out;
+  }
+}
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.sketch {
+  padding: 1rem;
+  border: 2px dashed var(--soft);
+  border-radius: 0.6rem;
+  background: var(--paper);
+}
+.sketch span {
+  display: block;
+  padding: 0.25rem 0;
+}
+.sketch b {
+  color: var(--accent);
+}
+.sketch hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.entity-erd svg,
+#worked svg {
+  display: block;
+  max-width: 100%;
+  min-width: calc(640px * var(--reading-scale, 1));
+  height: auto;
+  margin: auto;
+}
+.entity-erd svg,
+#worked svg {
+  width: 100%;
+}
+@media (max-width: 43rem) {
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+html[data-large-text] .duo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.design summary > span:first-child {
+  white-space: nowrap;
+}
+.design header p + p {
+  margin-top: 0.6rem;
+}
+
+/* Early table exploration */
+.concept-nav {
+  justify-content: flex-start;
+  gap: 0.6rem 1.5rem;
+  padding: 1rem 0 0.3rem;
+}
+.concept-nav b {
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  margin-right: 0.25em;
+}
+#basics p,
+#first-table p,
+#first-table ol {
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+.file-sample {
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+}
+.file-label {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.8rem;
+  background: #162f4a;
+  color: white;
+  font-weight: bold;
+}
+.file-label svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: #a0e8d0;
+  stroke-width: 1.8;
+}
+.file-label span {
+  font-weight: normal;
+  color: #c9e4ff;
+  font-size: 0.9em;
+}
+#lookupGrid table {
+  table-layout: fixed;
+}
+#lookupGrid th:first-child {
+  width: 20%;
+}
+#lookupGrid caption {
+  padding: 0.45rem 0.7rem;
+}
+#lookupGrid td {
+  padding: 0;
+}
+#lookupGrid button {
+  min-height: 2.6rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+  font-weight: normal;
+}
+#lookupGrid button:focus-visible,
+#lookupGrid button:hover {
+  outline: 2px dashed var(--accent);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+#lookupGrid .sample-row td {
+  background: #afe6d8;
+  color: #142d46;
+}
+#lookupGrid .sample-field {
+  background: #bddaff;
+  color: #142d46;
+}
+#lookupGrid button[aria-pressed='true'] {
+  background: #ffe19b;
+  color: #142d46;
+  font-weight: bold;
+  box-shadow: inset 0 0 0 3px #946100;
+}
+.basic-terms {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.65rem 1rem;
+  align-items: baseline;
+}
+.basic-terms dd {
+  margin: 0;
+}
+.basic-terms dt {
+  font-weight: bold;
+  color: var(--accent);
+}
+.basic-terms dt dfn {
+  color: #142d46;
+  background: #afe6d8;
+}
+.basic-terms dt:nth-of-type(2) dfn {
+  background: #bddaff;
+}
+.basic-terms dt:nth-of-type(3) dfn {
+  background: #ffe19b;
+}
+.kite-action pre {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#resetSQL {
+  margin-top: 0.85rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+#resetSQL summary {
+  padding: 0.65rem 0 0.1rem;
+  line-height: 1.4;
+  font-size: 0.94em;
+}
+#resetSQL section {
+  padding: 0.3rem 0 0;
+}
+.kite-action {
+  margin-top: 0.8rem;
+  padding: 0.9rem 1rem;
+  border-inline-start: 0.3rem solid var(--accent);
+  background: var(--bg);
+  border-radius: 0.4rem;
+}
+.kite-action .actions {
+  margin: 0.65rem 0 0;
+}
+#firstSQL {
+  background: transparent;
+  border: 0;
+  margin: 0.55rem 0 0;
+}
+#firstSQL summary {
+  padding: 0.15rem 0;
+  align-items: baseline;
+  line-height: 1.45;
+  gap: 0.5em;
+}
+#firstSQL section {
+  padding: 0.3rem 0 0;
+}
+#firstPrompt {
+  margin: 0;
+}
+.count-query {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+}
+.count-query pre {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#countResult {
+  padding: 0.5em 0.7em;
+  border-radius: 0.4em;
+  background: var(--tint);
+  font-weight: bold;
+  color: var(--accent);
+}
+#first-table .principle + h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 1.3rem;
+}
+#lookupNote {
+  border-inline-start: 3px solid var(--accent);
+  padding-left: 0.7rem;
+}
+#firstGrid .lit {
+  background: #ffe19b;
+  color: #142d46;
+  font-weight: bold;
+}
+#first-table .first-demo {
+  margin-block: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #lookupGrid button[aria-pressed='true'],
+  #firstGrid .lit {
+    animation: reveal-step 0.3s ease-out;
+  }
+}
+@media (max-width: 34rem) {
+  .basic-terms {
+    display: block;
+  }
+  .basic-terms dd {
+    margin: 0.35em 0 0.8em;
+  }
+  .concept-nav {
+    display: grid;
+  }
+}
+
+/* Put the vocabulary beside the arcade example, with one shared instruction. */
+.pip-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0.8rem 2rem;
+  align-items: start;
+}
+.pip-intro p,
+.pip-intro .basic-terms {
+  margin: 0;
+}
+.paragraph-group p + p {
+  margin-top: 0.85rem;
+}
+.pip-intro .basic-terms {
+  margin-top: 1.1rem;
+}
+.pip-race figure {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 19rem;
+}
+.pip-race svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Arial, sans-serif;
+}
+.pip-race h3 {
+  margin: 0.65rem 0 0.4rem;
+}
+#basics .pip-instruction {
+  grid-column: 1/-1;
+  max-width: 68ch;
+  margin: 0.35rem auto 1rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.pip-instruction span {
+  display: block;
+  margin-top: 0.35rem;
+}
+.pip-instruction span b {
+  white-space: nowrap;
+  color: var(--accent);
+}
+.select-pointer {
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.25em;
+  vertical-align: -0.3em;
+}
+#lookupGrid button.balance-correct[aria-pressed='true'] {
+  background: #006454;
+  color: white;
+  box-shadow: inset 0 0 0 2px #004638;
+}
+#lookupGrid button.balance-correct::after,
+#lookupNote.balance-success::before {
+  content: '✓';
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  font-weight: bold;
+}
+#lookupGrid button.balance-correct::after {
+  margin-left: 0.45em;
+  background: white;
+  color: #005849;
+}
+#basics #lookupNote.balance-success {
+  max-width: none;
+  margin: 0.55rem 0;
+  padding: 0.7rem 0.85rem;
+  background: var(--tint);
+  border-radius: 0.25rem;
+}
+#lookupNote.balance-success::before {
+  background: var(--accent);
+  color: var(--paper);
+  margin-right: 0.45em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #lookupGrid button.balance-correct::after {
+    animation: confirm-balance 0.32s ease-out;
+  }
+  @keyframes confirm-balance {
+    from {
+      transform: scale(0.4);
+    }
+    65% {
+      transform: scale(1.2);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+@media (max-width: 46rem) {
+  .pip-intro {
+    grid-template-columns: 1fr;
+  }
+}
+html[data-large-text] .pip-intro {
+  grid-template-columns: 1fr;
+}
+
+/* Choosing data types and checking results. */
+
+#codeResult {
+  max-width: 29rem;
+}
+#dateResult,
+#codeResult p {
+  margin-top: 0.75rem;
+}
+#overview .sketch-steps,
+.typeStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  gap: 0.65rem;
+  margin: 0.6rem 0 1.15rem;
+}
+#overview .sketch-steps li,
+.typeStrip > div {
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  font-size: 0.97em;
+  line-height: 1.4;
+}
+.sketch-steps li {
+  background: var(--paper);
+}
+.sketch-steps svg {
+  width: 2.75rem;
+  height: 2.4rem;
+  display: block;
+  color: #18344d;
+}
+.sketch-steps strong {
+  display: block;
+  margin: 0.35rem 0 0.16rem;
+  color: var(--accent);
+  font-size: 1.08em;
+}
+.typeStrip > div {
+  background: var(--marker);
+  color: var(--pen);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+}
+.typeStrip b {
+  font-size: 1.26em;
+}
+.typeStrip code {
+  border-radius: 0.25rem;
+  font-weight: bold;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.1rem 0.32rem;
+}
+#typeTrace .actions {
+  margin: 0.85rem 0;
+}
+#typeTrace button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--paper);
+}
+#typeTraceNote {
+  margin: 0.45rem 0 1rem;
+}
+@media (max-width: 42rem) {
+  #overview .sketch-steps,
+  .typeStrip {
+    grid-template-columns: 1fr;
+  }
+  .sketch-steps svg {
+    float: left;
+    margin-right: 0.8rem;
+  }
+  .sketch-steps strong {
+    margin-top: 0;
+  }
+  .typeStrip > div {
+    flex-direction: row;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+}
+html[data-large-text] #overview .sketch-steps,
+html[data-large-text] .typeStrip {
+  grid-template-columns: 1fr;
+}
+
+/* The same entity colours are used in the examples, diagrams and arcade. */
+
+.mint {
+  --marker: #b8f1d9;
+  --pen: #074a38;
+}
+.blue {
+  --marker: #cfe5ff;
+  --pen: #173f80;
+}
+.gold {
+  --marker: #ffe29e;
+  --pen: #643b00;
+}
+@media screen {
+  html[data-theme='dark'] .mint {
+    --marker: #155444;
+    --pen: #b9ffe2;
+  }
+  html[data-theme='dark'] .blue {
+    --marker: #244772;
+    --pen: #dbeaff;
+  }
+  html[data-theme='dark'] .gold {
+    --marker: #654715;
+    --pen: #ffe4a0;
+  }
+}
+
+#overview ul {
+  margin: 0.35rem 0 0;
+}
+#overview li {
+  max-width: 43rem;
+}
+/* The scenario stays unmarked until its own disclosure is opened. */
+.spot-entities > .reveal > summary {
+  color: var(--accent);
+}
+.reveal:not([open]) > summary > b:last-child,
+.reveal[open] > summary > b:first-child {
+  display: none;
+}
+.spot-entities .show-erd,
+.spot-entities .compare {
+  background: var(--paper);
+}
+.spot-entities .show-erd section,
+.spot-entities .compare section {
+  padding-inline: 0.65rem;
+}
+.spot-entities:has(> .reveal[open]) span:is(.mint, .blue, .gold) {
+  background: var(--marker);
+  color: var(--pen);
+  font-weight: bold;
+  border-radius: 0.18em;
+  box-shadow: 0 0 0 0.08em var(--marker);
+}
+@media (forced-colors: active) {
+  .spot-entities:has(> .reveal[open]) blockquote span {
+    text-decoration: underline;
+  }
+}
+
+:is(.entity-erd, #worked) rect.entity-heading {
+  fill: var(--marker);
+}
+:is(.entity-erd, #worked) text.entity-heading {
+  fill: var(--pen);
+}
+.spot-entities .show-erd > section {
+  padding-top: 0.6rem;
+}
+
+/* Links between customers and their sales. */
+
+.key-example {
+  margin: 1.6rem 0;
+  border-block: 1px solid var(--line);
+  padding-block: 1.1rem;
+}
+.key-tables {
+  margin: 0.3rem 0 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+.key-tables .scroll {
+  margin: 0;
+}
+.key-tables td {
+  height: 3.2rem;
+  vertical-align: middle;
+}
+.key-tables button {
+  padding: 0.2rem 0.8rem;
+}
+.key-tables button[aria-pressed='true'] {
+  outline: 2px solid var(--paper);
+}
+.key-tables button:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: -5px;
+}
+#key-result,
+#key-outcome:not(:empty) {
+  background: var(--tint);
+  padding: 0.65rem 0.8rem;
+  border-left: 4px solid var(--accent);
+  margin: 0.8rem 0;
+}
+#key-case {
+  margin-top: 0.5rem;
+  max-width: 100%;
+}
+html[data-large-text] .key-tables {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Form practice. */
+
+#trialForm label {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: bold;
+}
+#trialForm input {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  padding: 0.35em;
+  border: 1px solid var(--soft);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  border-radius: 0.3rem;
+}
+#trialForm .actions {
+  margin: 0.6rem 0;
+}
+.credit-row,
+.matrix td:not(:empty) {
+  background: var(--tint);
+}
+#trialNotes:not(:empty) {
+  max-height: 12rem;
+  overflow: auto;
+}
+#arcade .reveal h4 {
+  font-size: 1.06em;
+}

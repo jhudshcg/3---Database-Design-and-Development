@@ -1,0 +1,226 @@
+﻿session_code,member_ref,member_name,email,attended,rating,comment
+H305,M101,Ezra Lock,ezra11@example.org,1,,
+H305,M153,Anna Jones,anna63@example.org,1,,
+H308,M135,Jas King,jas45@example.org,1,5,
+H306,M112,Lou Taylor,lou22@example.org,1,4,More time to practise please
+H304,M114,Sam Lee, sam24@example.org ,1,5,
+H303,M106,Ben Shah,ben16@example.org,1,,
+H301,M157,Maya Ali,maya67@example.org,0,,
+H303,M136,Bao Ali,bao46@example.org,0,,
+H311,M118,Leo Ford,leo28@example.org,1,,
+H301,M106,Ben Shah,ben16@example.org,1,5,I would bring a friend
+H306,M117,Dylan Moore,dylan27@example.org,1,4,
+H312,M129,Matilda Smith,matilda39@example.org,1,,
+H304,M132,Izzy Khan,izzy42@example.org,0,,
+H309,M142,Kim Clarke,kim52@example.org,1,3,I got stuck at the start
+H310,M119,Noah Wilson,noah29@example.org,1,,
+H307,M102,Tariq Walker,tariq12@example.org,1,,
+H309,M102,Tariq Walker,tariq12@example.org,1,,
+H311,M130,Eli Brown,eli40@example.org,0,,
+H304,M129,Matilda Smith,matilda39@example.org,0,,
+H312,M144,Jesse O’Neil,jesse54@example.org,1,4,
+H301,M146,Bella King,bella56@example.org,1,2,
+H306,M136,Bao Ali,bao46@example.org,0,,
+H311,M113,Alex Nguyen,alex23@example.org,1,,
+H310,M136,Bao Ali,bao46@example.org,1,5,
+H305,M128,Lou Evans  ,lou38@example.org,1,5,
+H304,M137,Omar Taylor,omar47@example.org,0,,
+H306,M132,Izzy Khan,izzy42@example.org,1,5,I would bring a friend
+H309,M143,Max Fox,max53@example.org,1,3,The room was noisy
+H312,M130,Eli Brown,eli40@example.org,1,,
+H303,M105,Rani Cole,rani15@example.org,1,4,More time to practise please
+H304,M113,Alex Nguyen,alex23@example.org,1,,
+H310,M113,Alex Nguyen,alex23@example.org,1,5,
+H305,M134,Theo Davies,theo44@example.org,1,,
+H310,M141,Tessa Chen,tessa51@example.org,1,5,"Thanks, learned loads"
+H301,M103,Leo Ali,leo13@example.org,1,5,
+H312,M156,Lucas Chen,lucas66@example.org,0,,
+H304,M130,Eli Brown,eli40@example.org,0,,
+H310,M156,Lucas Chen,lucas66@example.org,1,5,
+H305,M146,Bella King,bella56@example.org,1,,
+H311,M103,Leo Ali,leo13@example.org,1,,
+H311,M115,Sam Lee,sam25@example.org,1,,
+H311,M146,Bella King,bella56@example.org,1,,
+H306,M156,Lucas Chen,lucas66@example.org,1,3,
+H302,M112,Lou Taylor,lou22@example.org,0,,
+H310,M103,Leo Ali,leo13@example.org,0,,
+H303,M139,Lucy Park,lucy49@example.org,1,5,Great atmosphere
+H310,M102,Tariq Walker,tariq12@example.org,1,,
+H306,M100,Ava O’Neil,ava10@example.org,1,5,"Thanks, learned loads"
+H304,M138,Zia Evans,zia48@example.org,0,,
+H305,M152,Alina Hill,alina62@example.org,1,,
+H312,M112,Lou Taylor,lou22@example.org,1,,
+H302,M129,Matilda Smith,matilda39@example.org,1,5,
+H309,M129,Matilda Smith,matilda39@example.org,0,,
+H309,M103,Leo Ali,leo13@example.org,1,4,
+H301,M128,Lou Evans,lou38@example.org,1,5,
+H311,M108,Jay Davies,jay18@example.org,1,,
+H301,M155,Morgan Nguyen,morgan65@example.org,0,,
+H304,M110,Aiden Chen,aiden20@example.org,0,,
+H309,M137,Omar Taylor,omar47@example.org,1,,
+H305,M157,Maya Ali,maya67@example.org,1,5,
+H308,M113,Alex Nguyen,alex23@example.org,1,4,
+H309,M131,Kai Evans,kai41@example.org,0,,
+H303,M116,Ivy Park,ivy26@example.org,1,5,
+H304,M157,Maya Ali,maya67@example.org,1,,
+H303,M145,Erin Walker,erin55@example.org,1,3,
+H303,M130,Eli Brown,eli40@example.org,1,3,
+H309,M115,Sam Lee,sam25@example.org,1,5,
+H309,M145,Erin Walker,erin55@example.org,1,4,Good pace
+H308,M112,Lou Taylor,lou22@example.org,1,4,
+H310,M114,Sam Lee,sam24@example.org,1,4,More time to practise please
+H303,M112,Lou Taylor,lou22@example.org,1,4,Can we have a longer session?
+H309,M109,Ada Walker,ada19@example.org,1,5,Useful tips
+H302,M151,Jo Clarke,jo61@example.org,0,,
+H312,M157,Maya Ali,maya67@example.org,1,4,
+H302,M154,Jude Fox,jude64@example.org,0,,
+H302,M132,Izzy Khan,izzy42@example.org,1,,
+H307,M155,Morgan Nguyen,morgan65@example.org,1,5,Can we have a longer session?
+H307,M144,Jesse O’Neil,jesse54@example.org,1,4,Can we have a longer session?
+H307,M123,Rosa Ford,rosa33@example.org,1,5,"Thanks, learned loads"
+H311,M143,Max Fox,max53@example.org,0,,
+H310,M137,Omar Taylor,omar47@example.org,1,4,Friendly staff
+H307,M147,Cody Park,cody57@example.org,1,4,Useful tips
+H308,M100,Ava O’Neil,ava10@example.org,1,5,Can we have a longer session?
+H308,M149,Paige Clarke,paige59@example.org,1,4,
+H309,M147,Cody Park,cody57@example.org,1,4,Friendly staff
+H307,M156,Lucas Chen,lucas66@example.org,1,5,
+H307,M113,Alex Nguyen,alex23@example.org,1,5,More time to practise please
+H308,M146,Bella King,bella56@example.org,1,4,
+H304,M111,Sara Evans,sara21@example.org,0,,
+H304,M140,Jordan Ford,jordan50@example.org,0,,
+H305,M115,Sam Lee,sam25@example.org,1,,
+H307,M111,Sara Evans,sara21@example.org,1,5,
+H301,M102,Tariq Walker,tariq12@example.org,1,4,"Thanks, learned loads"
+H310,M107,Tia Chen,tia17@example.org,1,4,Great atmosphere
+H309,M114,Sam Lee,sam24@example.org,0,,
+H304,M136,Bao Ali,bao46@example.org,0,,
+H301,M143,Max Fox,max53@example.org,1,,
+H309,M139,Lucy Park,lucy49@example.org,1,4,
+H307,M120,Alia Hughes,alia30@example.org,1,5,
+H304,M149,Paige Clarke,paige59@example.org,0,,
+H305,M113,Alex Nguyen,alex23@example.org,1,,
+H312,M107,Tia Chen,tia17@example.org,1,5,
+H302,M138,Zia Evans,zia48@example.org,0,,
+H310,M142,Kim Clarke,kim52@example.org,1,4,
+H310,M153,Anna Jones,anna63@example.org,1,5,Great atmosphere
+H306,M104,Mia Chen,mia14@example.org,1,,
+H301,M134,Theo Davies,theo44@example.org,1,,
+H304,M139,Lucy Park,lucy49@example.org,1,3,
+H308,M114,Sam Lee,sam24@example.org,1,4,
+H309,M119,Noah Wilson,noah29@example.org,0,,
+H312,M122,Suki O’Neil,suki32@example.org,1,5,
+H311,M149,Paige Clarke,paige59@example.org,1,,
+H308,M127,Reece Smith,reece37@example.org,1,4,Good pace
+H304,M146,Bella King,bella56@example.org,1,,
+H306,M109,Ada Walker,ada19@example.org,1,5,More time to practise please
+H304,M134,Theo Davies,theo44@example.org,1,5,
+H305,M122,Suki O’Neil,suki32@example.org,1,,
+H306,M107,Tia Chen,tia17@example.org,1,3,Too fast for me
+H303,M156,Lucas Chen,lucas66@example.org,1,4,Can we have a longer session?
+H306,M113,Alex Nguyen,alex23@example.org,1,3,Hard to hear the demo
+H309,M146,Bella King,bella56@example.org,1,,
+H310,M111,Sara Evans,sara21@example.org,1,5,Good pace
+H301,M100,Ava O’Neil,ava10@example.org,1,5,
+H306,M142,Kim Clarke,kim52@example.org,1,4,"Thanks, learned loads"
+H312,M151,Jo Clarke,jo61@example.org,1,3,
+H303,M117,Dylan Moore,dylan27@example.org,1,5,
+H310,M151,Jo Clarke,jo61@example.org,1,,
+H308,M130,Eli Brown,eli40@example.org,1,5,
+H302,M123,Rosa Ford,rosa33@example.org,0,,
+H304,M131,Kai Evans,kai41@example.org,0,,
+H309,M105,Rani Cole,rani15@example.org,1,,
+H312,M143,Max Fox,max53@example.org,1,,
+H308,M124,Cory Brown,cory34@example.org,1,3,
+H302,M102,Tariq Walker,tariq12@example.org,1,8,
+H302,M101,Ezra Lock,ezra11@example.org,1,5,
+H301,M147,Cody Park,cody57@example.org,1,3,
+H308,M133,Ethan Khan,ethan43@example.org,1,4,
+H304,M147,Cody Park,cody57@example.org,0,,
+H302,M105,Rani Cole,rani15@example.org,0,,
+H304,M155,Morgan Nguyen,morgan65@example.org,1,1,Hard to hear the demo
+H312,M125,Kwame Park,kwame35@example.org,1,5,Useful tips
+H302,M133,Ethan Khan,ethan43@example.org,1,4,More time to practise please
+H308,M116,Ivy Park,ivy26@example.org,1,3,
+H307,M138,Zia Evans,zia48@example.org,0,,
+H303,M157,Maya Ali,maya67@example.org,1,5,Friendly staff
+H306,M153,Anna Jones,anna63@example.org,1,3,
+H305,M137,Omar Taylor,omar47@example.org,1,,
+H308,M105,Rani Cole,rani15@example.org,1,4,
+H302,M106,Ben Shah,ben16@example.org,1,,
+H301,M127,Reece Smith,reece37@example.org,1,3,Hard to hear the demo
+H310,M108,Jay Davies,jay18@example.org,1,4,
+H307,M157,Maya Ali,maya67@example.org,1,4,
+H309,M117,Dylan Moore,dylan27@example.org,1,3,
+H307,M136,Bao Ali,bao46@example.org,1,5,Good pace
+H303,M103,Leo Ali,leo13@example.org,1,,
+H308,M134,Theo Davies,theo44@example.org,1,4,
+H308,M147,Cody Park,cody57@example.org,1,4,
+H304,M150,Yusuf Jones,yusuf60@example.org,0,,
+H312,M133,Ethan Khan,ethan43@example.org,1,5,
+H303,M108,Jay Davies,jay18@example.org,1,2,
+H304,M118,Leo Ford,leo28@example.org,1,5,
+H309,M121,Rowan Khan,rowan31@example.org,1,4,
+H305,M120,Alia Hughes,alia30@example.org,0,,
+H307,M109,Ada Walker,ada19@example.org,1,5,
+H302,M119,Noah Wilson,noah29@example.org,1,4,Great atmosphere
+H302,M117,Dylan Moore,dylan27@example.org,0,,
+H302,M134,Theo Davies,theo44@example.org,1,4,
+H307,M108,Jay Davies,jay18@example.org,1,3,The room was noisy
+H310,M143,Max Fox,max53@example.org,1,4,
+H311,M151,Jo Clarke,jo61@example.org,0,,
+H306,M121,Rowan Khan,rowan31@example.org,1,5,Useful tips
+H312,M152,Alina Hill,alina62@example.org,1,3,
+H306,M155,Morgan Nguyen,morgan65@example.org,1,5,
+H301,M135,Jas King,jas45@example.org,1,4,Can we have a longer session?
+H312,M141,Tessa Chen,tessa51@example.org,1,,
+H309,M141,Tessa Chen,tessa51@example.org,1,,
+H309,M128,Lou Evans,lou38@example.org,1,3,
+H306,M140,Jordan Ford,jordan50@example.org,1,4,
+H301,M136,Bao Ali,bao46@example.org,0,,
+H302,M118,Leo Ford,leo28@example.org,1,3,
+H305,M104,Mia Chen,mia14@example.org,0,,
+H310,M131,Kai Evans,kai41@example.org,0,,
+H305,M117,Dylan Moore,dylan27@example.org,1,,
+H310,M109,Ada Walker,ada19@example.org,1,5,
+H301,M133,Ethan Khan,ethan43@example.org,1,4,
+H308,M103,Leo Ali,leo13@example.org,1,5,
+H312,M109,Ada Walker,ada19@example.org,1,3,
+H304,M124,Cory Brown,cory34@example.org,1,1,I got stuck at the start
+H308,M145,Erin Walker,erin55@example.org,1,3,
+H310,M133,Ethan Khan,ethan43@example.org,1,5,Loved working in pairs
+H301,M139,Lucy Park,lucy49@example.org,1,,
+H308,M104,Mia Chen,mia14@example.org,1,,
+H307,M141,Tessa Chen,tessa51@example.org,1,,
+H302,M111,Sara Evans,sara21@example.org,1,4,
+H302,M153,Anna Jones,anna63@example.org,1,,
+H308,M129,Matilda Smith,matilda39@example.org,1,2,
+H310,M145,Erin Walker,erin55@example.org,1,4,Good pace
+H304,M145,Erin Walker,erin55@example.org,0,,
+H304,M151,Jo Clarke,jo61@example.org,1,2,
+H311,M145,Erin Walker,erin55@example.org,1,,
+H304,M128,Lou Evans,lou38@example.org,1,3,
+H312,M106,Ben Shah,ben16@example.org,1,4,"Thanks, learned loads"
+H306,M133,Ethan Khan,ethan43@example.org,1,4,
+H310,M128,Lou Evans,lou38@example.org,1,4,
+H306,M103,Leo Ali,leo13@example.org,1,5,Good pace
+H303,M137,Omar Taylor,omar47@example.org,1,4,
+H312,M149,Paige Clarke,paige59@example.org,1,5,Loved working in pairs
+H308,M137,Omar Taylor,omar47@example.org,1,,
+H310,M115,Sam Lee,sam25@example.org,1,4,
+H308,M121,Rowan Khan,rowan31@example.org,0,,
+H306,M116,Ivy Park,ivy26@example.org,1,,
+H312,M128,Lou Evans,lou38@example.org,1,5,Friendly staff
+H307,M145,Erin Walker,erin55@example.org,1,5,
+H302,M125,Kwame Park,kwame35@example.org,0,,
+H305,M132,Izzy Khan,izzy42@example.org,1,,
+H312,M138,Zia Evans,zia48@example.org,1,5,
+H303,M149,Paige Clarke,paige59@example.org,1,5,
+H303,M147,Cody Park,cody57@example.org,0,,
+H307,M148,Finn Jones,finn58@example.org,0,,
+H304,M127,Reece Smith,reece37@example.org,1,4,
+H308,M101,Ezra Lock,ezra11@example.org,0,,
+H307,M150,Yusuf Jones,yusuf60@example.org,1,5,
+H310,M149,Paige Clarke,paige59@example.org,1,4,More time to practise please
+H310,M126,Farah Khan,farah36@example.org,1,5,More time to practise please
+H311,M130,Eli Brown,eli40@example.org,0,,

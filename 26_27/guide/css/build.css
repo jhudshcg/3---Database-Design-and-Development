@@ -1,0 +1,44 @@
+/* SQL practice steps and interactive field definitions. */
+
+.run textarea {
+  display: block;
+  width: 100%;
+  color: #effcfc;
+  background: var(--navy);
+  border-radius: 0.55rem;
+  padding: 0.85rem;
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+  border: 0;
+}
+.run .actions {
+  margin: 0.75rem 0;
+}
+.run [role='status'] {
+  font-weight: bold;
+  color: var(--accent);
+}
+.run .scroll {
+  max-height: 18rem;
+}
+
+#trialSQL {
+  margin: 0.5rem 0;
+}
+#first-steps {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.7rem;
+}
+
+.field-map button {
+  padding: 0.22em 0.6em;
+}
+.field-map button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--paper);
+}
+#players .run textarea::selection {
+  background: #ffdc92;
+  color: #142d46;
+}

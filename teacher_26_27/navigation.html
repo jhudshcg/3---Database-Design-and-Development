@@ -1,0 +1,38 @@
+<nav aria-label="Project">
+  <div class="links">
+    <a href="index.html">Brief</a>
+    <a href="assignment.html">Project guide</a>
+    <a href="design.html">DB concepts</a>
+    <a href="build.html">Build guide</a>
+    <a href="practice.html">SQLite lab</a>
+    <a href="client-datasheet.html">Client data</a>
+  </div>
+  <div class="display" role="group" aria-label="Display settings">
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </g>
+      </svg>
+    </button>
+    <button id="tintButton" type="button" aria-label="Screen tint" aria-expanded="false" aria-controls="tintPanel" title="Screen tint">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5C10 6 4.8 11.2 4.8 14.7a7.2 7.2 0 0 0 14.4 0C19.2 11.2 14 6 12 2.5Z" fill="var(--wash,none)"/>
+        <path d="M8.4 15a3.6 3.6 0 0 0 3 3.5"/>
+      </svg>
+    </button>
+    <div id="tintPanel" role="group" aria-label="Choose a screen tint" hidden>
+      <div class="tintTitle"><b>Screen tint</b><button type="button" id="clearTint">Clear</button></div>
+      <div class="swatches"></div>
+      <label for="strength">Strength <output id="level" for="strength"></output></label>
+      <input id="strength" type="range" min="10" max="100" step="5" value="50">
+    </div>
+    <span class="typeSize">
+      <button id="smaller" type="button" aria-label="Decrease text size" title="Smaller text"><span aria-hidden="true">A</span></button>
+      <button id="normal" type="button" aria-label="Reset text size" title="Reset text size">100%</button>
+      <button id="bigger" type="button" aria-label="Increase text size" title="Larger text"><span aria-hidden="true">A</span></button>
+    </span>
+  </div>
+</nav>

@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Database concepts and design · Database workshop</title>
+    <link rel="stylesheet" href="guide/css/common.css">
+    <link rel="stylesheet" href="guide/css/components.css">
+    <link rel="stylesheet" href="guide/css/design.css">
+    <link rel="stylesheet" href="guide/css/arcade.css">
+    <link rel="stylesheet" href="guide/css/print.css" media="print">
+  </head>
+  <body class="design">
+    <a href="#content" class="skip">Skip to content</a>
+    <main>
+      <!-- Shared navigation. Edit teacher_26_27/navigation.html and run package.py. -->
+      <nav aria-label="Project">
+        <div class="links">
+          <a href="index.html">Brief</a>
+          <a href="assignment.html">Project guide</a>
+          <a href="design.html" aria-current="page">DB concepts</a>
+          <a href="build.html">Build guide</a>
+          <a href="practice.html">SQLite lab</a>
+          <a href="client-datasheet.html">Client data</a>
+        </div>
+        <div class="display" role="group" aria-label="Display settings">
+          <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </g>
+            </svg>
+          </button>
+          <button id="tintButton" type="button" aria-label="Screen tint" aria-expanded="false" aria-controls="tintPanel" title="Screen tint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5C10 6 4.8 11.2 4.8 14.7a7.2 7.2 0 0 0 14.4 0C19.2 11.2 14 6 12 2.5Z" fill="var(--wash,none)"/>
+              <path d="M8.4 15a3.6 3.6 0 0 0 3 3.5"/>
+            </svg>
+          </button>
+          <div id="tintPanel" role="group" aria-label="Choose a screen tint" hidden>
+            <div class="tintTitle"><b>Screen tint</b><button type="button" id="clearTint">Clear</button></div>
+            <div class="swatches"></div>
+            <label for="strength">Strength <output id="level" for="strength"></output></label>
+            <input id="strength" type="range" min="10" max="100" step="5" value="50">
+          </div>
+          <span class="typeSize">
+            <button id="smaller" type="button" aria-label="Decrease text size" title="Smaller text"><span aria-hidden="true">A</span></button>
+            <button id="normal" type="button" aria-label="Reset text size" title="Reset text size">100%</button>
+            <button id="bigger" type="button" aria-label="Increase text size" title="Larger text"><span aria-hidden="true">A</span></button>
+          </span>
+        </div>
+      </nav>
+
+      <div id="content" class="workshop">
+        <header>
+          <div>Neon Arcade · Design practice</div>
+          <h1>From a brief to tables</h1>
+          <p>Members tap a card to play. The machine sends each play and score to the arcade’s database.</p>
+          <p>
+            <em>This is so the business can make better choices about what games to buy and replace and what
+            promotions or competitions to run.</em>
+          </p>
+        </header>
+        <nav class="concept-nav" aria-label="Database concepts and design">
+          <a href="#basics"><b>01–02</b> First steps</a>
+          <a href="#types"><b>03–04</b> Types and tables</a>
+          <a href="#decisions"><b>05–08</b> Design your database</a>
+        </nav>
+
+        <!-- Basics -->
+        <details data-chapter id="basics">
+          <summary><span>01</span>What is a database?</summary>
+          <section>
+            <div class="pip-intro">
+              <div class="paragraph-group">
+                <p>
+                  A <dfn>database</dfn> is an organised collection of data you can search and update. A
+                  <em>relational</em> database uses connected <dfn>tables</dfn> to organise data about related
+                  things.
+                </p>
+                <p class="sql-definition">
+                  <dfn>SQL</dfn> is the language used to give instructions to relational databases.
+                </p>
+                <dl class="basic-terms">
+                  <dt><dfn>Record</dfn> →</dt>
+                  <dd>One row. All the details for one player.</dd>
+                  <dt><dfn>Field</dfn> ↓</dt>
+                  <dd>One column. The same kind of fact for each player.</dd>
+                  <dt><dfn>Cell</dfn> ⊞</dt>
+                  <dd>Where a row and column meet. The <b>value</b> is the data in that cell.</dd>
+                </dl>
+              </div>
+              <div class="pip-race paragraph-group">
+                <figure data-picture="pipCard"></figure>
+
+                <h3 data-race-title>Can Pip afford a race?</h3>
+                <p>The arcade keeps its player details together in a table called <b>players</b>.</p>
+                <p id="raceQuestion">
+                  Drift costs <b>8 credits</b>. Pip taps a card. How does the machine know how many credits Pip
+                  has left?
+                </p>
+                <p id="raceAnswer" hidden>
+                  Pip has exactly 8 credits. The machine uses the ID on Pip’s card (2) to find the right row
+                  and reads the credits field.
+                </p>
+              </div>
+              <p class="pip-instruction" id="pipTask" tabindex="-1">
+                <b>Find Pip’s balance.</b> Look for Pip under <b>alias</b> (screen name). Follow that row
+                across to <b>credits</b>.
+                <span><b><svg class="select-pointer" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v3M3 10h3M5 4l2 2M17 4l-2 2"/><path d="M9 16V9a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4c0 3-2 5-3 7H12l-8-9a2.1 2.1 0 0 1 3-3l2 2Z" fill="var(--tint)"/></svg>Select</b>
+                the number where they meet in the table below.</span>
+              </p>
+              <p class="pip-instruction" id="shortTask" tabindex="-1" hidden>
+                Drift costs <b>8 credits</b>. Which player is just <b>3 credits short</b>?
+                <span><b data-select-label>Select</b> their balance in the table below.</span>
+              </p>
+            </div>
+            <div class="file-sample">
+              <div class="file-label">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 5v14c0 5 18 5 18 0V5M3 12c0 5 18 5 18 0"/>
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                </svg>
+                arcade.db <span>Database file</span>
+              </div>
+              <div id="lookupGrid" class="scroll value-buttons"></div>
+            </div>
+            <p id="lookupNote" role="status">
+              Choose a value in the table. You can try as many times as you like.
+            </p>
+            <div class="actions">
+              <button type="button" id="switchLookup" hidden>Try another →</button>
+              <a href="#first-table">Next · Try changing a record →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- First table -->
+        <details data-chapter id="first-table">
+          <summary><span>02</span>How do I add, find and change records?</summary>
+          <section>
+            <h3>Does a top-up need a new row?</h3>
+            <p>
+              Staff are checking a new card reader. They need a test account called <b>Kite</b>. Watch what
+              happens to the number of rows as they try it out.
+            </p>
+            <p>
+              <b>Try it here in the browser.</b> Predict what will happen, then use the button to run the SQL
+              shown with it. You can leave VS Code closed for this demo.
+            </p>
+            <div class="first-demo">
+              <div class="scroll" id="firstGrid"></div>
+              <div class="kite-action">
+                <p id="firstPrompt" aria-live="polite"></p>
+                <div class="actions">
+                  <button type="button" class="primary" id="firstAction" aria-describedby="firstMeaning">Add Kite →</button>
+                  <button type="button" id="firstReset" aria-describedby="resetMeaning">Reset</button>
+                </div>
+                <details open id="firstSQL">
+                  <summary id="firstMeaning"></summary>
+                  <section>
+                    <pre id="firstQuery"></pre>
+                  </section>
+                </details>
+                <details id="resetSQL">
+                  <summary id="resetMeaning">Reset · Remove Kite’s row</summary>
+                  <section>
+                    <p>
+                      Reset removes Kite and takes you back to the first step. The <code>WHERE</code> condition
+                      selects only Kite’s row. The other four players stay in the table.
+                    </p>
+                    <pre id="resetQuery">DELETE FROM players
+WHERE alias = 'Kite';</pre>
+                  </section>
+                </details>
+              </div>
+              <ol class="findings" id="firstLog" aria-live="polite"></ol>
+              <details id="count-rows">
+                <summary>Check the number of rows with COUNT(*)</summary>
+                <section>
+                  <p>
+                    <code>COUNT(*)</code> is an <dfn>aggregate function</dfn>. It counts all the matching rows
+                    and gives you one number. Here it counts every player in the table above.
+                  </p>
+                  <div class="count-query">
+                    <pre id="countQuery">SELECT COUNT(*) FROM players;</pre>
+                    <output id="countResult" aria-live="polite"></output>
+                  </div>
+                  <p>Leave this open as you try the buttons. Which actions change the count?</p>
+                </section>
+              </details>
+            </div>
+            <p class="principle">
+              <b>New player? Add a record. Same player, new balance? Update that record.</b> The four everyday
+              actions are create, read, update and delete. Together they’re called <dfn>CRUD</dfn>.
+            </p>
+
+            <h3>Try it with your own table</h3>
+            <p>
+              Made <code>data.db</code> already (from the previous Canvas assignment)? Open it in VS Code. See
+              if you can point to an example of each term in your Word notes. Add <b>record</b> if it’s
+              missing.
+            </p>
+            <details>
+              <summary>Starting from scratch in VS Code?</summary>
+              <section>
+                <ol>
+                  <li>
+                    Install
+                    <a href="https://marketplace.visualstudio.com/items?itemName=yy0931.vscode-sqlite3-editor">SQLite3
+                    Editor by yy0931</a>. Open your databases folder and create <code>data.db</code>. Open it
+                    with SQLite3 Editor.
+                  </li>
+                  <li>
+                    Pick something you like collecting or keeping track of. What does one row represent? Name
+                    the table and choose three or four fields. Use <b>TEXT</b> for words and <b>INTEGER</b> for
+                    whole numbers.
+                  </li>
+                  <li>
+                    Use the visual editor to create the table. Choose <b>Commit</b> to save it. Add three
+                    fictional records.
+                  </li>
+                </ol>
+                <button data-editor="table">Show me the table controls</button>
+              </section>
+            </details>
+            <p>
+              Use the visual editor to try the same four actions with your own fields. Add a spare record, find
+              it and change one value. Save, close and reopen the file. Did your change stick? Remove only the
+              spare record.
+            </p>
+            <p>
+              <a href="practice.html#tables">Try SELECT in the SQLite lab</a> · The lab uses its own copy of
+              the arcade.
+            </p>
+            <div class="actions">
+              <a class="primary" href="assignment.html#first-notes">Back to Project guide · Use what you found →</a>
+              <a href="#types">Continue to data types</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Types -->
+        <details data-chapter id="types">
+          <summary><span>03</span>What kind of data is it?</summary>
+          <section>
+            <div class="illustrated">
+              <div>
+                <p>
+                  A game has an ID number, a title and a price. These are all different types of data, so they
+                  need to be stored in different ways.
+                </p>
+                <p>
+                  Staff want to look up a game or compare prices. Which way would you read the table for each
+                  task?
+                </p>
+              </div>
+              <figure data-picture="cabinet"></figure>
+            </div>
+            <div class="scroll">
+              <table id="typeExample">
+                <caption>Two games at Neon Arcade</caption>
+                <tr>
+                  <th>id</th>
+                  <th>title</th>
+                  <th>price</th>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td>Orbit</td>
+                  <td>1.50</td>
+                </tr>
+                <tr>
+                  <td>20</td>
+                  <td>Drift</td>
+                  <td>2.00</td>
+                </tr>
+              </table>
+            </div>
+            <div id="typeTrace">
+              <div class="actions">
+                <button data-mark="row" aria-pressed="false">Highlight one record</button>
+                <button data-mark="field" aria-pressed="false">Highlight one field</button>
+              </div>
+              <p id="typeTraceNote" role="status">Look across a row or down a column. What does each tell you?</p>
+            </div>
+            <p class="principle">
+              <b>Read across</b> one row for a record. <b>Read down</b> one column for a field. The value where
+              they meet is one fact, such as Orbit’s price.
+            </p>
+            <div class="illustrated">
+              <div>
+                <h3>If a code has digits, is it a number?</h3>
+                <p>
+                  The number on a locker is printed as <b>007</b>. The arcade needs all three digits on the
+                  receipt. Which field type will keep them?
+                </p>
+              </div>
+              <figure data-picture="locker"></figure>
+            </div>
+            <div class="typeStrip">
+              <div class="blue"><b>10</b><code>INTEGER</code>Whole numbers</div>
+              <div class="mint"><b>Orbit</b><code>TEXT</code>Words or codes</div>
+              <div class="gold"><b>1.50</b><code>REAL</code>Numbers with fractions</div>
+            </div>
+            <div class="actions">
+              <button class="primary" id="compareCode">Store 007 both ways →</button>
+            </div>
+            <div id="codeResult" aria-live="polite"></div>
+            <p>
+              A field’s <dfn>data type</dfn> tells SQLite what it should hold. Ask whether you need to
+              calculate with the value or keep it exactly as written.
+            </p>
+            <aside>
+              <b>Try it</b>
+              <p id="typeQuestion"></p>
+              <div class="actions" id="typeChoices">
+                <button>INTEGER</button>
+                <button>TEXT</button>
+                <button>REAL</button>
+              </div>
+              <p id="typeFeedback" role="status"></p>
+              <button hidden id="typeNext">Next question</button>
+              <ul id="typeRecord" class="findings" aria-live="polite"></ul>
+            </aside>
+
+            <h3>What about dates, yes or no, and missing data?</h3>
+            <p>
+              Which comes first, 12 January or 3 February? Try sorting the same dates as text in two formats.
+              SQLite compares the first characters first.
+            </p>
+            <div class="scroll">
+              <table id="dates">
+                <caption>Two ways to write the same dates</caption>
+                <thead>
+                  <tr>
+                    <th>Day first</th>
+                    <th>Year first</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>12/01/2026</td>
+                    <td>2026-01-12</td>
+                  </tr>
+                  <tr>
+                    <td>03/02/2026</td>
+                    <td>2026-02-03</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button id="sortDates">Sort each column as text →</button>
+            <p hidden id="dateResult" role="status">
+              Day first puts February ahead of January because 03 comes before 12. Store dates as YYYY-MM-DD so
+              text sorting follows time order. You can still display 12 January 2026.
+            </p>
+
+            <h3>Do we know the answer?</h3>
+            <dl class="facts">
+              <dt>0</dt>
+              <dd>
+                A known value. The player has spent all their credits. For a yes/no field, 0 can mean no and 1
+                can mean yes.
+              </dd>
+              <dt><dfn>NULL</dfn></dt>
+              <dd>
+                No value recorded. A missing score might still arrive. Counting it as zero would change the
+                average.
+              </dd>
+              <dt><dfn>Default</dfn></dt>
+              <dd>
+                The value SQLite supplies when you leave a field out of a new record. A new account starts at
+                zero. A missing score needs to stay unknown.
+              </dd>
+            </dl>
+            <p class="principle">
+              <b>Right type, wrong value?</b> −5 is a whole number. A <dfn>validation rule</dfn> can reject it
+              if credits must be at least zero. <a href="build.html#first-steps">Try the rule in SQLite</a>.
+            </p>
+            <details>
+              <summary>Why are prices shown as REAL here?</summary>
+              <section>
+                <p>
+                  REAL lets us practise with values like 1.50. For exact money calculations, a shop could store
+                  150 whole pence as INTEGER and display £1.50.
+                </p>
+              </section>
+            </details>
+            <details class="sql-practice" id="sql-types">
+              <summary>Practise with SQL · How is a price stored?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#types">Lab · Data types ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. Drift costs exactly £2.
+                  Will its price be stored as a whole number? <code>typeof</code> shows the type of each value.
+                </p>
+                <pre class="practice-code">SELECT title, price, typeof(price) AS stored_as
+FROM games;</pre>
+                <p>
+                  <b>Try it</b> · Keep the prices on screen. Change just <code>typeof(price)</code> to check
+                  the title instead. Predict the result first.
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      All three prices use <b>real</b>, even when a price displays as 2. Titles use
+                      <b>text</b>. Changing the query changes what you see. The stored data stays the same.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#copies">Next · Try one big table →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Copies -->
+        <details data-chapter id="copies">
+          <summary><span>04</span>Wouldn’t one big table be simpler?</summary>
+          <section>
+            <p>
+              At <b>Neon Arcade</b>, each member gets a tap card linked to their account. They top up at the
+              desk. <b>25p buys one credit</b> for a game on a machine. All the data is stored on a database.
+            </p>
+            <p>
+              All this data helps the business <b>make choices</b> about what games to buy and replace and what
+              promotions or competitions to run.
+            </p>
+            <div id="tap" class="tap-scene" data-phase="0">
+              <svg class="tap-art" viewBox="0 0 740 224" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="na-night" x2="0.85" y2="1">
+                    <stop stop-color="#132641"/>
+                    <stop offset="1" stop-color="#271950"/>
+                  </linearGradient>
+                  <linearGradient id="na-pass" x2="1" y2="1">
+                    <stop stop-color="#9dffe2"/>
+                    <stop offset="1" stop-color="#4acfcb"/>
+                  </linearGradient>
+                  <linearGradient id="na-sky" x2="0" y2="1">
+                    <stop stop-color="#423098"/>
+                    <stop offset="1" stop-color="#ff8baf"/>
+                  </linearGradient>
+                  <linearGradient id="na-sun" x2="0" y2="1">
+                    <stop stop-color="#fff394"/>
+                    <stop offset="1" stop-color="#ff7464"/>
+                  </linearGradient>
+                  <pattern id="na-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1" fill="#97caff" opacity=".18"/>
+                  </pattern>
+                  <g id="na-burst" fill="currentColor" stroke-linecap="round">
+                    <path stroke="currentColor" stroke-width="2.1" d="M0 -8V-19M0 8V19M8 0H19M-8 0H-19M5 -5L14 -14M5 5L14 14M-5 5L-14 14M-5 -5L-14 -14"/>
+                    <circle cx="9" cy="-21" r="1.8"/>
+                    <circle cx="21" cy="-9" r="1.8"/>
+                    <circle cx="21" cy="9" r="1.8"/>
+                    <circle cx="9" cy="21" r="1.8"/>
+                    <circle cx="-9" cy="-21" r="1.8"/>
+                    <circle cx="-21" cy="-9" r="1.8"/>
+                    <circle cx="-21" cy="9" r="1.8"/>
+                    <circle cx="-9" cy="21" r="1.8"/>
+                    <use href="#na-star"/>
+                  </g>
+                  <clipPath id="na-display">
+                    <rect x="521" y="59" width="135" height="73" rx="7"/>
+                  </clipPath>
+                  <path id="na-star" d="M0 -6L2 -2L6 0L2 2L0 6L-2 2L-6 0L-2 -2Z"/>
+                </defs>
+                <rect width="740" height="224" fill="url(#na-night)"/>
+                <rect width="740" height="224" fill="url(#na-dots)"/>
+                <g fill="#c6bbff">
+                  <use href="#na-star" x="24" y="38"/>
+                  <use href="#na-star" x="304" y="167"/>
+                  <use href="#na-star" x="450" y="39"/>
+                  <use href="#na-star" x="710" y="122"/>
+                </g>
+                <g opacity=".56" fill="none" stroke="#7267b5">
+                  <path d="M0 202H740M0 215H740M0 194H740M0 189H740"/>
+                  <path d="M-50 224L89 185M95 224L183 185M225 224L270 185M330 224L346 185M440 224L425 185M556 224L511 185M687 224L606 185M790 224L685 185"/>
+                </g>
+                <ellipse cx="585" cy="208" rx="126" ry="10" fill="#0f1936"/>
+                <!-- A card identifies the account. The balance lives in the database. -->
+                <g class="na-card">
+                  <rect x="38" y="47" width="218" height="134" rx="14" fill="#060e27" opacity=".5"/>
+                  <rect x="34" y="41" width="218" height="134" rx="14" fill="url(#na-pass)" stroke="#b9ffe7" stroke-width="2"/>
+                  <path d="M36 130 Q105 75 172 126T251 114V159Q251 174 238 174H49Q35 174 35 158Z" fill="#fff" opacity=".17"/>
+                  <g transform="translate(51 57)" fill="#113a50">
+                    <path d="M0 4H4V0H9V4H17V0H22V4H26V8H30V22H25V17H21V23H17V18H12V23H8V17H5V22H0Z"/>
+                    <path fill="#94ffe0" d="M6 9h5v5H6zM19 9h5v5h-5z"/>
+                  </g>
+                  <g fill="#10344a" font-weight="bold">
+                    <text x="89" y="74" font-size="14" letter-spacing="1.5">NEON ARCADE</text>
+                    <text x="51" y="117" font-size="31">Nova</text>
+                    <text x="52" y="153" font-size="16">PLAYER ID　1</text>
+                  </g>
+                  <g transform="translate(209 115)" fill="none" stroke="#154861" stroke-linecap="round" stroke-width="3.8">
+                    <path d="M0 -5Q3 0 0 5M7 -10Q14 0 7 10M14 -15Q24 0 14 15M21 -20Q35 0 21 20"/>
+                  </g>
+                </g>
+                <g text-anchor="middle" font-weight="bold" fill="#fff">
+                  <text id="naLabel" x="368" y="65" font-size="14" letter-spacing="2" fill="#b6f9eb">BALANCE</text>
+                  <text id="naValue" x="368" y="95" font-size="25">11 credits</text>
+                  <path stroke="#72acbe" stroke-width="2.8" stroke-dasharray="4 7" d="M266 117H469"/>
+                  <path fill="none" stroke="#8fffe2" stroke-width="3" d="M460 110L470 117 460 124"/>
+                  <g class="na-signal">
+                    <circle cx="268" cy="117" r="8" fill="#8fffe2" opacity=".24"/>
+                    <circle cx="268" cy="117" r="4" fill="#8fffe2"/>
+                  </g>
+                  <text x="368" y="149" id="naPrice" font-size="17" fill="#facd78">£2 = 8 credits</text>
+                </g>
+                <!-- Racing cabinet. The reader knows its own game ID. -->
+                <g stroke-linejoin="round">
+                  <path d="M496 21L516 10H682L695 24L681 128L702 165L695 207H665L661 171L678 158L661 141Z" fill="#342968" stroke="#9282e6" stroke-width="2"/>
+                  <path d="M496 21H677L666 140L683 168L675 207H494L486 168L507 140Z" fill="#182643" stroke="#91bcff" stroke-width="2.4"/>
+                  <path d="M506 27H668L666 48H508Z" fill="#5045ac"/>
+                  <path d="M515 33h26m-22 8h17m100 -8h23m-18 8h14" stroke="#ff9fc2" stroke-width="3"/>
+                  <text x="587" y="45" text-anchor="middle" font-weight="900" font-style="italic" font-size="21" letter-spacing="3" fill="#fff">
+                    DRIFT
+                  </text>
+                  <g clip-path="url(#na-display)">
+                    <rect x="521" y="59" width="135" height="73" fill="url(#na-sky)"/>
+                    <circle cx="589" cy="86" r="19" fill="url(#na-sun)"/>
+                    <path d="M520 100V73L544 88L558 78L581 96H600L622 80L632 87L656 72V106Z" fill="#56387c"/>
+                    <path d="M520 96H659V133H520Z" fill="#16afae"/>
+                    <path d="M531 133L583 95H596L646 133Z" fill="#222945" stroke="#eff1cb" stroke-width="2"/>
+                    <path class="na-lane" d="M589 96V134" stroke="#f4ebaa" stroke-width="2" stroke-dasharray="6 5"/>
+                    <g class="na-car">
+                      <path d="M570 126V116L575 114L579 107H600L605 114L609 117V126H603V122H576V126Z" fill="#f25190" stroke="#291734" stroke-width="1.6"/>
+                      <path d="M580 113L582 109H598L601 113Z" fill="#512568"/>
+                      <path d="M574 119h8m15 0h8" stroke="#fff9c1" stroke-width="3"/>
+                    </g>
+                    <g class="na-fireworks">
+                      <rect x="521" y="59" width="135" height="73" fill="#0d1738" opacity=".84"/>
+                      <g transform="translate(550 89)" color="#86ffe2">
+                        <use href="#na-burst" class="na-burst"/>
+                      </g>
+                      <g transform="translate(615 97)" color="#ff90cb">
+                        <use href="#na-burst" class="na-burst" style="--lag:.14s"/>
+                      </g>
+                      <g transform="translate(586 80)" color="#ffe382">
+                        <use href="#na-burst" class="na-burst" style="--lag:.3s"/>
+                      </g>
+                    </g>
+                    <g class="na-finish" text-anchor="middle" fill="#ffe39b" font-weight="bold">
+                      <rect x="521" y="59" width="135" height="73" fill="#081631" opacity=".87"/>
+                      <text x="588" y="89" font-size="15" letter-spacing="2">FINISH</text>
+                      <text x="588" y="116" font-size="25">70 pts</text>
+                    </g>
+                  </g>
+                  <rect x="519" y="57" width="139" height="77" rx="8" fill="none" stroke="#0d102b" stroke-width="4"/>
+                  <path d="M507 140H666L683 168H486Z" fill="#404c85" stroke="#91bcff" stroke-width="2"/>
+                  <ellipse cx="536" cy="158" rx="13" ry="4" fill="#0b1b38"/>
+                  <path d="M536 158L532 143" stroke="#fff" stroke-width="4"/>
+                  <circle cx="532" cy="143" r="7.5" fill="#ff729a" stroke="#381e50" stroke-width="2"/>
+                  <ellipse cx="618" cy="155" rx="9" ry="5" fill="#ff9ab0"/>
+                  <ellipse cx="640" cy="151" rx="9" ry="5" fill="#ffe19b"/>
+                  <rect x="510" y="177" width="34" height="19" rx="4" fill="#101833" stroke="#77d9d9"/>
+                  <path d="M517 186H537" stroke="#8fffe2" stroke-width="4"/>
+                  <text x="557" y="193" fill="#cfe5ff" font-weight="bold" font-size="16">GAME ID　20</text>
+                </g>
+              </svg>
+              <div class="tap-foot">
+                <div aria-live="polite" aria-atomic="true">
+                  <div data-play-step>
+                    <b>How does the machine know who’s playing?</b>
+                    <p>
+                      The card gives the machine Nova’s player ID, <strong>1</strong>. Drift’s game ID is
+                      <strong>20</strong>.
+                    </p>
+                  </div>
+                  <div data-play-step hidden>
+                    <b>Tap accepted · 11 − 8 = 3 credits left</b>
+                    <p>Drift costs £2. The arcade takes 8 credits from Nova’s account.</p>
+                  </div>
+                  <div data-play-step hidden>
+                    <b>Race complete · One new score saved</b>
+                    <div class="record-ribbon">
+                      <span class="mint">Player <strong>1 · Nova</strong></span>
+                      <span class="blue">Game <strong>20 · Drift</strong></span>
+                      <span class="gold">Score <strong>70 points</strong></span>
+                    </div>
+                    <p>The machine saves both IDs and the points for each play.</p>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button class="primary" id="playCard">Tap Nova’s card</button>
+                  <button id="restartCard" hidden>Reset</button>
+                  <span id="cardStep">1 of 3</span>
+                </div>
+              </div>
+            </div>
+            <div class="choice-intro">
+              <div>
+                <h3>So would one table be easier?</h3>
+                <p>
+                  Rather than make a database table for players, a table for games and table for plays and
+                  scores, wouldn't it be easier to just store all the data in one table? Then staff could see
+                  each player’s balance, the game’s price and the score together.
+                </p>
+                <p>It turns out not simplier at all. But let's see why and try saving Nova’s race that way.</p>
+              </div>
+              <svg class="table-choice" viewBox="0 0 330 210" role="img" aria-labelledby="choiceTitle choiceDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="choiceTitle">Three linked tables or one wide table?</title>
+                <desc id="choiceDesc">
+                  Above, Plays links to two separate tables, Players and Games. Below, one arcade log stores
+                  player, game and score details together in each row.
+                </desc>
+                <defs>
+                  <pattern id="log-stripes" width="53" height="24" patternUnits="userSpaceOnUse">
+                    <rect width="53" height="24" fill="#9ae6cc"/>
+                    <path fill="#ffd781" d="M9 0C20 8 -2 16 9 24H44C33 16 55 8 44 0Z"/>
+                    <path fill="#aecfff" d="M26.5 0C37.5 8 15.5 16 26.5 24H44C33 16 55 8 44 0Z"/>
+                  </pattern>
+                  <rect id="arcade-log-header" width="318" height="24" rx="4" fill="url(#log-stripes)"/>
+                  <g id="small-grid">
+                    <path d="M0 0H88V32H0Z" fill="var(--paper)" stroke="var(--line)"/>
+                    <path d="M0 16H88M28 0V32" stroke="var(--line)"/>
+                    <path d="M7 8h14m14 0h33M7 24h14m14 0h42" stroke="var(--soft)" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+                  </g>
+                </defs>
+                <g fill="var(--ink)" font-size="15" text-anchor="middle" font-weight="bold">
+                  <text x="165" y="15">Three linked tables</text>
+                  <text x="165" y="136">One wide table</text>
+                </g>
+                <g stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linejoin="round">
+                  <path d="M94 56h14v19h13M209 75h14V56h13"/>
+                </g>
+                <g fill="var(--accent)">
+                  <circle cx="95" cy="56" r="3"/>
+                  <circle cx="120" cy="75" r="3"/>
+                  <circle cx="210" cy="75" r="3"/>
+                  <circle cx="235" cy="56" r="3"/>
+                </g>
+                <g text-anchor="middle" font-size="14" font-weight="bold" fill="#142d46">
+                  <g transform="translate(6 27)">
+                    <rect width="88" height="24" rx="4" fill="#9ae6cc"/>
+                    <text x="44" y="17">Players</text>
+                    <use href="#small-grid" y="24"/>
+                  </g>
+                  <g transform="translate(121 46)">
+                    <rect width="88" height="24" rx="4" fill="#ffd781"/>
+                    <text x="44" y="17">Plays</text>
+                    <use href="#small-grid" y="24"/>
+                  </g>
+                  <g transform="translate(236 27)">
+                    <rect width="88" height="24" rx="4" fill="#aecfff"/>
+                    <text x="44" y="17">Games</text>
+                    <use href="#small-grid" y="24"/>
+                  </g>
+                  <path d="M26 109H304" stroke="var(--line)" stroke-dasharray="4 4"/>
+                  <rect x="6" y="146" width="318" height="60" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+                  <use href="#arcade-log-header" x="6" y="146"/>
+                  <text x="165" y="163">Arcade log</text>
+                  <path d="M6 188H324M68 170v36m62-36v36m59-36v36m59-36v36" stroke="var(--line)"/>
+                  <path d="M19 179h33m29 0h14m50 0h31m26 0h30m33 0h21M19 197h33m29 0h14m50 0h31m26 0h30m33 0h31" stroke="var(--soft)" opacity=".55" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <div id="flatDemo" data-view="0">
+              <div class="scroll">
+                <table id="flat">
+                  <caption>One row per play · After the card payment</caption>
+                  <thead>
+                    <tr>
+                      <th class="log-heading" colspan="5">
+                        <svg viewBox="0 0 318 24" preserveAspectRatio="none" aria-hidden="true">
+                          <use href="#arcade-log-header"/>
+                        </svg>
+                        <span>Arcade log</span>
+                      </th>
+                    </tr>
+                    <tr>
+                      <th>Player</th>
+                      <th>Credits now</th>
+                      <th>Game</th>
+                      <th>Price now</th>
+                      <th>Points</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Nova</td>
+                      <td>3</td>
+                      <td>Orbit</td>
+                      <td>£1.50</td>
+                      <td>80</td>
+                    </tr>
+                    <tr id="pipScore">
+                      <td>Pip</td>
+                      <td>8</td>
+                      <td>Drift</td>
+                      <td>£2.00</td>
+                      <td>40</td>
+                    </tr>
+                    <tr id="driftScore" hidden>
+                      <td>Nova</td>
+                      <td>3</td>
+                      <td>Drift</td>
+                      <td>£2.00</td>
+                      <td>70</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="flat-task">
+                <div id="flatPrompt" aria-live="polite" aria-atomic="true">
+                  <p data-flat-step>
+                    Nova has <b>3 credits</b> left after scoring <b>70 on Drift</b>. Which details will the new
+                    row repeat?
+                  </p>
+                  <p data-flat-step hidden>
+                    Drift’s introductory offer ends today. Its new price is <b>£2.25</b>. How many copies of
+                    the current price need updating?
+                  </p>
+                  <p data-flat-step hidden>
+                    A staff member spots Drift in the latest row. If they only update that price, what will
+                    their colleague see in Pip’s row?
+                  </p>
+                  <p data-flat-step hidden>
+                    Pip asks staff to <b>clear their race history</b> but keep their account and credits. Pip
+                    has only raced once. What else will disappear if staff delete that row?
+                  </p>
+                  <p data-flat-step hidden>
+                    Pip comes back to spend the remaining credits. Can staff still find Pip’s balance?
+                  </p>
+                </div>
+                <div class="actions">
+                  <button class="primary" id="flatNext">Save Nova’s race →</button>
+                  <button id="flatBack" hidden>Back</button>
+                  <button id="resetPrice" hidden>Start again</button>
+                </div>
+              </div>
+              <div id="findings" hidden>
+                <h4>Problems with one big table</h4>
+                <ol aria-live="polite" aria-relevant="additions text">
+                  <li hidden>
+                    <b>Repeated data</b><span>Nova scores 70 on Drift. The new row copies Nova’s name and
+                    balance from the Orbit row, plus Drift’s title and price from Pip’s row. Saving all four
+                    again takes time and storage space.</span>
+                  </li>
+                  <li hidden>
+                    <b>Extra work</b><span>Drift’s offer ends. The price rises from £2.00 to £2.25. Both Drift
+                    rows store the current price, so both need updating. With 2,000 Drift races, that’s 2,000
+                    cells to change.</span>
+                  </li>
+                  <li hidden>
+                    <b>Conflicting prices</b><span>A staff member updates Drift’s price to
+                    <strong class="changed">£2.25</strong> in Nova’s row but misses Pip’s row. It still says
+                    <strong class="missed">£2.00</strong>. A colleague reading Pip’s row could quote the old
+                    price to a customer.</span>
+                  </li>
+                  <li hidden>
+                    <b>Lost information</b><span>Pip asks staff to clear their race history. Pip’s only race
+                    row also holds their balance. When staff delete that row, they lose the only record of
+                    Pip’s <strong class="missed">8 credits</strong>.</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div class="linked-demo" id="split-players">
+              <h3>What if we link three tables instead?</h3>
+              <p>
+                Start with the same three plays. Store the balance once per player and the price once per game.
+                Each play records the player ID from the card, the game ID and a score.
+              </p>
+              <div class="linked-tables">
+                <div class="scroll">
+                  <table id="accounts">
+                    <caption class="mint">Players</caption>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Credits</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Nova</td>
+                        <td>3</td>
+                      </tr>
+                      <tr id="pipAccount">
+                        <td>2</td>
+                        <td>Pip</td>
+                        <td>8</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="scroll">
+                  <table>
+                    <caption class="gold">Plays</caption>
+                    <thead>
+                      <tr>
+                        <th>Play ID</th>
+                        <th>Player ID</th>
+                        <th>Game ID</th>
+                        <th>Points</th>
+                      </tr>
+                    </thead>
+                    <tbody id="threeTables"></tbody>
+                  </table>
+                </div>
+                <div class="scroll">
+                  <table id="gamePrices">
+                    <caption class="blue">Games</caption>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Price</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>10</td>
+                        <td>Orbit</td>
+                        <td>£1.50</td>
+                      </tr>
+                      <tr>
+                        <td>20</td>
+                        <td>Drift</td>
+                        <td id="storedPrice">£2.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="trace-line">
+                <button id="tracePip" aria-pressed="false">Trace Pip’s
+                race</button><span id="linkResult" role="status">Find player 2 and game 20 in Plays. Which
+                score connects them?</span>
+              </div>
+              <h4 id="split-games">Can staff still see one list?</h4>
+              <p>
+                Yes. A <dfn>query</dfn> looks up each player and game by ID. Try the same two changes and
+                compare the result with the tables above.
+              </p>
+              <div class="actions">
+                <button id="onePrice" aria-pressed="false">Change Drift to £2.25</button>
+                <button id="removePlay" aria-pressed="false">Clear Pip’s race history</button>
+              </div>
+              <div class="scroll">
+                <table>
+                  <caption>Query result · What staff see</caption>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Credits now</th>
+                      <th>Title</th>
+                      <th>Price now</th>
+                      <th>Points</th>
+                    </tr>
+                  </thead>
+                  <tbody id="joinedPlays"></tbody>
+                </table>
+              </div>
+              <div aria-live="polite" id="linkedResults">
+                <p id="oneResult" hidden>
+                  <b>One price to update.</b> Every Drift result uses the same price from Games.
+                </p>
+                <p id="pipResult" hidden>
+                  <b>Balance protected.</b> Staff cleared Pip’s race history in Plays. Pip still has
+                  <strong class="changed">8 credits</strong> in Players.
+                </p>
+              </div>
+              <p id="meaning">
+                <dfn>Normalisation</dfn> means organising data to reduce unnecessary repetition. Keep each fact
+                where it belongs and link the records using IDs. Doing this avoids the risks of:
+              </p>
+              <ul>
+                <li><b>Repeated data</b> that takes extra time and space to store.</li>
+                <li><b>Extra work</b> updating every copy when one fact changes.</li>
+                <li><b>Conflicting data</b> if a copy is missed during an update.</li>
+                <li>
+                  <b>Lost data</b> when deleting a row to get rid of a single piece of data loses all the
+                  unrelated data on that row too.
+                </li>
+              </ul>
+            </div>
+            <details class="sql-practice" id="sql-copies">
+              <summary>Practise with SQL · One price, several plays</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#links">Lab · Follow a key ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. This larger log has six
+                  plays in <code>scores</code>. Drift is game 20. How many times was it played? Run each
+                  statement separately.
+                </p>
+                <pre class="practice-code">SELECT id, game_id, points FROM scores
+WHERE game_id = 20;
+
+SELECT id, title, price FROM games
+WHERE id = 20;</pre>
+                <p>
+                  <b>Check your count.</b> Keep the same <code>WHERE</code> condition as the first query. Use
+                  <code>COUNT(*)</code> to count just the matching plays.
+                </p>
+                <pre class="practice-code">SELECT COUNT(*) FROM scores
+WHERE game_id = 20;</pre>
+                <p>
+                  <b>Try it</b> · Change the game ID to 10 in all three queries. How many price entries would
+                  you need to edit if that game’s price changed?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Two plays link to Drift and three link to Orbit. The game ID repeats to connect each play
+                      to its game. Each game has just one current price to edit.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#decisions">Next · Spot the different things →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Decisions -->
+        <details data-chapter id="decisions">
+          <summary><span>05</span>How do I choose my tables?</summary>
+          <section>
+            <p>
+              Start by asking <b>“What different types of thing do we need to keep records about?”</b> Each
+              type is called an <dfn>entity</dfn>. It could be a person, an object or something that happens.
+            </p>
+            <p>
+              Give each type its own table to start with. Then ask <b>“What do we need to know about each
+              one?”</b> These properties become the <dfn>fields</dfn> in that table.
+            </p>
+            <div id="overview">
+              <b class="eyebrow">Design in brief</b>
+              <ul class="sketch-steps">
+                <li>
+                  <svg viewBox="0 0 48 40" aria-hidden="true">
+                    <rect x="2" y="4" width="35" height="27" rx="3" fill="#b8f1d9"/>
+                    <circle cx="12" cy="14" r="5" fill="currentColor"/>
+                    <path d="M5 28a7 7 0 0 1 14 0M23 12h10M23 18h8" stroke="currentColor" stroke-width="2.5"/>
+                    <rect x="22" y="23" width="23" height="14" rx="3" fill="#167662"/>
+                    <path d="M26 30h7m-3.5-3.5v7M38 31h2m1-3h2" stroke="#fff" stroke-width="2"/>
+                  </svg>
+                  <strong>Spot the entities</strong>What do you need records about? Start a table for each type
+                  of thing.
+                </li>
+                <li>
+                  <svg viewBox="0 0 48 40" aria-hidden="true">
+                    <rect x="3" y="4" width="42" height="32" rx="3" fill="#dbebff"/>
+                    <path d="M18 4h13v32H18z" fill="#699bea"/>
+                    <path d="M3 13h42M3 24h42M18 4v32M31 4v32" stroke="currentColor" stroke-width="1.6"/>
+                    <rect x="3" y="4" width="42" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  <strong>Choose the fields</strong>Each column holds one type of fact. One row describes one
+                  record.
+                </li>
+                <li>
+                  <svg viewBox="0 0 48 40" aria-hidden="true">
+                    <g stroke="currentColor" stroke-width="2.2">
+                      <path d="M15 10h9v19h9" fill="none"/>
+                      <rect x="2" y="2" width="14" height="22" rx="2" fill="#ffe29e"/>
+                      <rect x="32" y="16" width="14" height="22" rx="2" fill="#ffe29e"/>
+                      <path d="M2 9h14M32 23h14"/>
+                    </g>
+                  </svg>
+                  <strong>Link the tables</strong>Keep a fact in one place. Link records with
+                  <a href="#keys">primary and foreign keys</a>.
+                </li>
+              </ul>
+            </div>
+
+            <h3>Example 1 · A game shop</h3>
+            <div class="spot-entities" id="shop">
+              <blockquote>
+                “We keep each <span class="mint">customer</span>’s name and list each
+                <span class="blue">product</span> with its name and current price. Each
+                <span class="gold">sale</span> is for one <span class="blue">product</span> bought by one
+                <span class="mint">customer</span>. We record the date and the price paid.”
+              </blockquote>
+              <div class="illustrated">
+                <div>
+                  <p>
+                    <b>Try first.</b> Sam buys a controller on Monday and another of the same model on Friday.
+                    Which types of thing need records? Which one needs a new row on Friday?
+                  </p>
+                </div>
+                <figure data-picture="purchase"></figure>
+              </div>
+              <details class="reveal" data-entity-reveal>
+                <summary><b>Reveal entities</b><b>Hide entities</b></summary>
+                <section>
+                  <p>
+                    One <span class="mint">customer</span>, one <span class="blue">product</span>, two
+                    <span class="gold">sales</span>. Each sale links Sam to the controller model on a
+                    particular date.
+                  </p>
+                  <p>Take the phrase “each customer’s name”. Follow it from the request to a record.</p>
+                  <ol class="pathway" aria-label="From a requirement to a stored value">
+                    <li>Entity → table<b>Customer → Customers</b></li>
+                    <li>Property → field<b>Name</b></li>
+                    <li>Example value<b>Sam</b></li>
+                  </ol>
+                  <p>Where would you store the price Sam paid on Monday?</p>
+                  <details class="compare">
+                    <summary>Compare tables and fields</summary>
+                    <section>
+                      <div class="scroll">
+                        <table>
+                          <caption>Three types of thing, three tables</caption>
+                          <thead>
+                            <tr>
+                              <th>Entity</th>
+                              <th>Table</th>
+                              <th>Fields to store</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><span class="mint">Customer</span></td>
+                              <td>Customers</td>
+                              <td>Customer ID, name</td>
+                            </tr>
+                            <tr>
+                              <td><span class="blue">Product</span></td>
+                              <td>Products</td>
+                              <td>Product ID, product name, current price</td>
+                            </tr>
+                            <tr>
+                              <td><span class="gold">Sale</span></td>
+                              <td>Sales</td>
+                              <td>Sale ID, customer ID, product ID, date, price paid</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p>
+                        The price paid belongs to the sale. If the shop changes the product’s current price,
+                        Monday’s sale still shows what Sam paid.
+                      </p>
+                    </section>
+                  </details>
+                  <details class="show-erd" id="shop-erd">
+                    <summary>Show the ERD · Game shop</summary>
+                    <section>
+                      <p>
+                        In an <dfn>entity relationship diagram (ERD)</dfn>, each box represents a table. Match
+                        the coloured headings to the entities above. Find <b>Sales</b>. Follow its two links to
+                        see who bought what.
+                      </p>
+                      <div class="scroll entity-erd" id="shop-drawing" tabindex="0" aria-label="Game shop entity relationship diagram"></div>
+                      <p>
+                        A <b>primary key (PK)</b> identifies one record. A <b>foreign key (FK)</b> points to a
+                        record in another table.
+                      </p>
+                      <p>
+                        Each sale has <b>one (1)</b> customer and one product. A customer or product can appear
+                        in <b>zero or more (0..*)</b> sales.
+                      </p>
+                      <aside>
+                        <b>Trace Sam’s purchases</b>
+                        <p>
+                          Compare Monday’s sale with Friday’s. Which two IDs stay the same? Which ID must
+                          change?
+                        </p>
+                      </aside>
+                    </section>
+                  </details>
+                </section>
+              </details>
+            </div>
+            <div id="keys" class="key-example">
+              <h3>How do primary and foreign keys work?</h3>
+              <div class="illustrated">
+                <div>
+                  <p>
+                    Two customers are called Sam. A receipt says “Sam”. How could you tell which customer
+                    bought the controller?
+                  </p>
+                  <p>
+                    A <dfn>primary key (PK)</dfn> identifies one row in its own table. Every row needs a
+                    different key. In Customers, each person gets a unique <b>Customer ID</b>. They can change
+                    their name and keep the same ID.
+                  </p>
+                </div>
+                <figure data-picture="names"></figure>
+              </div>
+              <p>
+                A <dfn>foreign key (FK)</dfn> links a row to a record in another table. In Sales, <b>Customer
+                ID</b> tells us who bought the item. It can repeat because one person can buy several times.
+              </p>
+
+              <h3>Which sales belong to each Sam?</h3>
+              <p>
+                Predict the sale IDs for customer 11. Then select a customer number to highlight the matching
+                rows. Only the fields we need are shown.
+              </p>
+              <div class="duo key-tables value-buttons">
+                <div class="scroll">
+                  <table id="key-customers">
+                    <caption>Customers</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Customer ID (PK)</th>
+                        <th scope="col">Name</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><button aria-label="Customer 11, Sam" aria-pressed="false">11</button></td>
+                        <td>Sam</td>
+                      </tr>
+                      <tr>
+                        <td><button aria-label="Customer 12, Sam" aria-pressed="false">12</button></td>
+                        <td>Sam</td>
+                      </tr>
+                      <tr>
+                        <td><button aria-label="Customer 13, Jo" aria-pressed="false">13</button></td>
+                        <td>Jo</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="scroll">
+                  <table id="key-sales">
+                    <caption>Sales</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Sale ID (PK)</th>
+                        <th scope="col">Customer ID (FK)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>501</td>
+                        <td>11</td>
+                      </tr>
+                      <tr>
+                        <td>502</td>
+                        <td>12</td>
+                      </tr>
+                      <tr>
+                        <td>503</td>
+                        <td>11</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p id="key-result" role="status">Try both Sams, then Jo. Can a customer have no sales?</p>
+              <p>
+                <b>Read it backwards.</b> Sale 502 has its own primary key, 502. Its foreign key is 12. Find 12
+                in Customers to see which Sam made the purchase.
+              </p>
+              <details id="key-test">
+                <summary>Try a missing customer or a duplicate sale ID</summary>
+                <section>
+                  <p>
+                    Can the shop save a sale for customer 99? Predict the result, then try it. Each test starts
+                    with a fresh copy of the two tables above.
+                  </p>
+                  <label for="key-case"><b>Choose a test</b></label>
+                  <select id="key-case">
+                    <option value="504,99">Sale 504 · Customer 99</option>
+                    <option value="504,11">Sale 504 · Customer 11</option>
+                    <option value="501,11">Sale 501 · Customer 11</option>
+                  </select>
+                  <pre id="key-sql"></pre>
+                  <button class="primary" id="key-run">Try adding the sale</button>
+                  <p role="status" id="key-outcome"></p>
+                  <ul class="findings" id="key-history" aria-live="polite"></ul>
+                  <p>
+                    Keeping links valid is called <dfn>referential integrity</dfn>. This example switches on
+                    SQLite’s foreign key checks so every sale must refer to an existing customer.
+                  </p>
+                </section>
+              </details>
+              <div class="actions">
+                <a href="#shop-erd">Follow Customer ID on the shop diagram →</a>
+              </div>
+              <p class="principle">
+                <b>Which key?</b> A primary key identifies this row. A foreign key tells you which other row it
+                belongs to. Several rows can point to the same record.
+              </p>
+            </div>
+
+            <h3>Your turn · A phone repair shop</h3>
+            <div class="spot-entities" id="repairs">
+              <blockquote>
+                “We keep the model and serial number of each <span class="blue">phone</span>. A
+                <span class="blue">phone</span> can come back for several <span class="gold">repairs</span>.
+                For each <span class="gold">repair</span>, we record the date and the fault.”
+              </blockquote>
+              <div class="illustrated">
+                <div>
+                  <p>
+                    <b>Try first.</b> A cracked screen in May, a broken charging port in June, both on the same
+                    device. Sketch the tables and fields before revealing the example. Mark what stays the
+                    same, draw a line between the matching IDs and decide where the second visit goes.
+                  </p>
+                </div>
+                <figure data-picture="phone"></figure>
+              </div>
+              <details class="reveal" data-entity-reveal>
+                <summary><b>Reveal entities</b><b>Hide entities</b></summary>
+                <section>
+                  <p>
+                    One <span class="blue">phone</span>, two <span class="gold">repairs</span>. Each repair
+                    belongs to one phone. Which details would you only need to enter once?
+                  </p>
+                  <details class="compare">
+                    <summary>Compare tables and fields</summary>
+                    <section>
+                      <div class="scroll">
+                        <table>
+                          <caption>One phone, two repairs</caption>
+                          <thead>
+                            <tr>
+                              <th>Entity</th>
+                              <th>Table</th>
+                              <th>Fields to store</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><span class="blue">Phone</span></td>
+                              <td>Phones</td>
+                              <td>Phone ID, serial number, model</td>
+                            </tr>
+                            <tr>
+                              <td><span class="gold">Repair</span></td>
+                              <td>Repairs</td>
+                              <td>Repair ID, phone ID, date, fault</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p>
+                        The model belongs to the phone. The fault belongs to a repair. Adding a second repair
+                        row keeps the history of both faults without typing the phone’s details again.
+                      </p>
+                    </section>
+                  </details>
+                  <details class="show-erd" id="repair-erd">
+                    <summary>Show the ERD · Phone repairs</summary>
+                    <section>
+                      <p>
+                        Find <b>Phone ID</b> in both boxes. It identifies a phone in <b>Phones</b> and links
+                        each repair to that phone in <b>Repairs</b>.
+                      </p>
+                      <div class="scroll entity-erd" id="repair-drawing" tabindex="0" aria-label="Phone repair entity relationship diagram"></div>
+                      <p>
+                        Follow the line from the <b>primary key (PK)</b> to the matching <b>foreign key
+                        (FK)</b>. One phone can have <b>zero or more (0..*)</b> repairs. Each repair belongs to
+                        <b>one (1)</b> phone.
+                      </p>
+                      <aside>
+                        <b>Trace the two visits</b>
+                        <p>
+                          Phone 7 comes back in June. Which ID links both visits to the same phone? How would
+                          you find just the repair for the cracked screen?
+                        </p>
+                      </aside>
+                    </section>
+                  </details>
+                </section>
+              </details>
+            </div>
+
+            <h3>Back to Neon Arcade · Check your reasoning</h3>
+            <div class="spot-entities" id="arcade">
+              <blockquote>
+                “Sign up <span class="mint">players</span> with a card and a unique screen name. Keep their
+                current credit balance. List our <span class="blue">games</span> and the current price of each
+                one. For every <span class="gold">play</span>, record who played, which
+                <span class="blue">game</span> they chose and how many points they scored. Show the scores for
+                a chosen <span class="blue">game</span>, highest first.”
+              </blockquote>
+              <p>
+                <b>Try first.</b> Nova plays Orbit twice and scores 80 both times. How could staff correct just
+                the second result? Sketch the two rows. Which value must be different?
+              </p>
+              <details class="reveal" data-entity-reveal>
+                <summary><b>Reveal entities</b><b>Hide entities</b></summary>
+                <section>
+                  <p>
+                    One <span class="mint">player</span> can try the same <span class="blue">game</span> twice.
+                    Each <span class="gold">play</span> earns a score, so the arcade keeps a separate score
+                    record for each attempt.
+                  </p>
+                  <p>
+                    The <b>Plays</b> table from the arcade log is called <code>scores</code> in the SQL
+                    examples. Each row still represents one play. Play ID becomes <code>id</code> and Player ID
+                    becomes <code>player_id</code>.
+                  </p>
+                  <h4>1 · Compare your tables and fields</h4>
+                  <p>Check each idea by finishing “One row represents …”</p>
+                  <div class="scroll">
+                    <table>
+                      <tr>
+                        <th>Entity</th>
+                        <th>Table</th>
+                        <th>One row represents</th>
+                        <th>Fields</th>
+                      </tr>
+                      <tr>
+                        <td><span class="mint">Player</span></td>
+                        <td>players</td>
+                        <td>One player</td>
+                        <td>id, alias, credits</td>
+                      </tr>
+                      <tr>
+                        <td><span class="blue">Game</span></td>
+                        <td>games</td>
+                        <td>One game</td>
+                        <td>id, title, price</td>
+                      </tr>
+                      <tr>
+                        <td><span class="gold">Play</span></td>
+                        <td>scores</td>
+                        <td>One play</td>
+                        <td>id, player_id, game_id, points</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <p>
+                    A <a href="#board">leaderboard</a> is a report. Pick one game and sort its scores, highest
+                    first. The scores are already stored.
+                  </p>
+                  <h4>2 · Decide where a fact belongs</h4>
+                  <p>
+                    Ask “What decides this value?” A game decides its current price. Two plays of Orbit can
+                    earn different points, so points belong to a play. A player’s balance belongs to the player
+                    across all their games.
+                  </p>
+                  <p>
+                    What if staff needed to know the amount actually paid last week? Would today’s price tell
+                    them? A different requirement can change the design.
+                  </p>
+                  <h4>3 · Identify each row and link it to others</h4>
+                  <p>
+                    A <b>primary key (PK)</b> identifies exactly one row. Give each player a stable ID. Nova
+                    can change their alias and still be player 1.
+                  </p>
+                  <p>
+                    A <b>foreign key (FK)</b> stores a key from another table. Each score needs two references.
+                    <code>player_id</code> tells us who played. <code>game_id</code> tells us which game.
+                  </p>
+                  <p>
+                    Nova can play Orbit twice. Both plays would have the same player and game IDs. Give each
+                    score its own ID so staff can correct just one play.
+                  </p>
+                  <aside>
+                    <b>Check your reasoning</b>
+                    <p>
+                      Sketch three boxes. Where would you add a new player who has never played? Where would
+                      you record their second attempt?
+                    </p>
+                  </aside>
+                </section>
+              </details>
+            </div>
+            <details class="sql-practice" id="sql-keys">
+              <summary>Practise with SQL · Which ID can repeat?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#links">Lab · Follow a key ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. One row in
+                  <code>scores</code> records one play. Nova is player 1. Which column should be different on
+                  every row?
+                </p>
+                <pre class="practice-code">SELECT id, player_id, points
+FROM scores
+WHERE player_id = 1
+ORDER BY id;</pre>
+                <p>
+                  <b>Try it</b> · Change the player to Pip, ID 2. Find both play IDs. Why would
+                  <code>player_id</code> make a poor primary key for this table?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Pip has plays 2 and 5 in this larger log. Both use player ID 2. A unique player ID in the
+                      scores table would stop Pip playing twice.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#example">Next · Compare your sketch →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Example -->
+        <details data-chapter id="example">
+          <summary><span>06</span>What is an ERD and how to read them?</summary>
+          <section>
+            <div class="illustrated">
+              <div>
+                <p>
+                  An <b>entity relationship diagram (ERD)</b> maps the tables. Each box shows a table name, its
+                  fields and their data types. Follow each line from a primary key (PK) to a foreign key (FK).
+                  <a href="#keys">Practise matching the keys</a>.
+                </p>
+              </div>
+              <figure data-picture="relation"></figure>
+            </div>
+
+            <h3 id="relationships">Which end gets the “many” label?</h3>
+            <p>
+              Echo has just signed up. Can Echo have an account before playing? Can one play belong to two
+              accounts? Add two attempts and look at the IDs.
+            </p>
+            <div class="duo">
+              <div class="scroll">
+                <table>
+                  <caption>players</caption>
+                  <tr>
+                    <th>id</th>
+                    <th>alias</th>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Echo</td>
+                  </tr>
+                </table>
+              </div>
+              <div class="scroll">
+                <table>
+                  <caption>scores · Practice attempts</caption>
+                  <thead>
+                    <tr>
+                      <th>id</th>
+                      <th>player_id</th>
+                      <th>game_id</th>
+                      <th>points</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attempts">
+                    <tr>
+                      <td colspan="4">No plays yet</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="addAttempt" class="primary">Add Echo’s first play →</button>
+              <button id="clearAttempts" hidden>Reset plays</button>
+            </div>
+            <ol id="matchNotes" class="findings" aria-live="polite">
+              <li>One player, no scores yet. The smallest possible number of matches is <b>zero</b>.</li>
+            </ol>
+            <p>
+              Ask both ways. For <b>one player</b>, how many scores are allowed? For <b>one score</b>, how many
+              players must it identify?
+            </p>
+            <div id="worked" class="scroll" tabindex="0" aria-label="Neon Arcade diagram"></div>
+            <p>
+              <b>1</b> means exactly one. <b>0..*</b> means zero, one or many. Read the number at the far end
+              of a line.
+            </p>
+            <ul>
+              <li>One player can have zero or many scores. Each score belongs to one player.</li>
+              <li>One game can have zero or many scores. Each score is for one game.</li>
+            </ul>
+            <p>
+              Each of these is a <dfn>one-to-many</dfn> link. Now read across the original arcade log. Which
+              player tried two games? Which game did two players try?
+            </p>
+            <div class="scroll">
+              <table class="matrix">
+                <caption>Each tick represents a play</caption>
+                <tr>
+                  <th>Player</th>
+                  <th>Orbit</th>
+                  <th>Drift</th>
+                </tr>
+                <tr>
+                  <th>Nova</th>
+                  <td>✓ 80</td>
+                  <td>✓ 70</td>
+                </tr>
+                <tr>
+                  <th>Pip</th>
+                  <td>—</td>
+                  <td>✓ 40</td>
+                </tr>
+              </table>
+            </div>
+            <p class="principle">
+              A player can try several games and a game can have several players. This is a
+              <dfn>many-to-many</dfn> relationship. A linking table records each connection in its own row.
+              Here that table is <code>scores</code>.
+            </p>
+
+            <h3 id="trace-play">Trace a play</h3>
+            <p>
+              In the original log, score 3 has player ID 1 and game ID 20. Which name and game will appear on
+              screen?
+            </p>
+            <div class="duo">
+              <div class="scroll">
+                <table>
+                  <caption>players</caption>
+                  <tr>
+                    <th>id</th>
+                    <th>alias</th>
+                  </tr>
+                  <tr id="nova">
+                    <td>1</td>
+                    <td>Nova</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Pip</td>
+                  </tr>
+                </table>
+              </div>
+              <div class="scroll">
+                <table>
+                  <caption>games</caption>
+                  <tr>
+                    <th>id</th>
+                    <th>title</th>
+                  </tr>
+                  <tr>
+                    <td>10</td>
+                    <td>Orbit</td>
+                  </tr>
+                  <tr id="drift">
+                    <td>20</td>
+                    <td>Drift</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            <div class="scroll">
+              <table>
+                <caption>scores</caption>
+                <tr>
+                  <th>id</th>
+                  <th>player_id</th>
+                  <th>game_id</th>
+                  <th>points</th>
+                </tr>
+                <tr id="play">
+                  <td>3</td>
+                  <td>1</td>
+                  <td>20</td>
+                  <td>70</td>
+                </tr>
+              </table>
+            </div>
+            <div class="actions">
+              <button id="trace">Follow player_id</button>
+              <a href="erd.html?example">Explore the example in the editor</a>
+            </div>
+            <p id="traceResult" role="status"></p>
+            <details class="sql-practice" id="sql-erd">
+              <summary>Practise with SQL · Follow a line on the ERD</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#join">Lab · Join two tables ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. Point to the line
+                  between players and scores. <code>JOIN</code> follows that line. <code>ON</code> says which
+                  two fields must match.
+                </p>
+                <pre class="practice-code">SELECT players.alias, scores.points
+FROM players
+JOIN scores ON players.id = scores.player_id
+WHERE scores.id = 3;</pre>
+                <p>
+                  <b>Try it</b> · Predict the name for play 3. Run it, then try play 5. Which ID did you
+                  change?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Play 3 gives Nova, 70. Play 5 gives Pip, 100. You chose a different play. The link still
+                      matches each play’s player ID to the right account.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#rules">Next · Plan the rules and screens →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Rules -->
+        <details data-chapter id="rules">
+          <summary><span>07</span>What else do I need to design?</summary>
+          <section>
+            <div class="illustrated">
+              <div>
+                <blockquote>
+                  “A new account starts at zero. Players can hold up to 20 credits. Each player needs a
+                  different screen name, 2 to 12 characters long.”
+                </blockquote>
+                <p>
+                  How do we turn the manager’s words into a rule we can test? Follow <b>credits</b> from the
+                  request to a working form.
+                </p>
+              </div>
+              <figure data-picture="credits"></figure>
+            </div>
+            <ol class="pathway">
+              <li>“Starts at zero”<b>Default · 0</b></li>
+              <li>“Credits”<b>Whole numbers</b></li>
+              <li>“Up to 20”<b>Range · 0 to 20</b></li>
+            </ol>
+
+            <h3 id="dictionary">Describe the fields</h3>
+            <p>
+              A <dfn>data dictionary</dfn> explains how each field works. Here are three rows for
+              <code>players</code>. Use the same names in your ERD, dictionary and SQL.
+            </p>
+            <div class="scroll">
+              <table>
+                <tr>
+                  <th>Field and purpose</th>
+                  <th>Type and key</th>
+                  <th>Size or format</th>
+                  <th>Required and validation</th>
+                  <th>Default</th>
+                </tr>
+                <tr>
+                  <td>id · identify a player</td>
+                  <td>INTEGER, PK</td>
+                  <td>Whole number</td>
+                  <td>Unique, required</td>
+                  <td>SQLite assigns if omitted</td>
+                </tr>
+                <tr>
+                  <td>alias · screen name</td>
+                  <td>TEXT</td>
+                  <td>2–12 characters after trimming</td>
+                  <td>Required, unique</td>
+                  <td>None</td>
+                </tr>
+                <tr class="credit-row">
+                  <td>credits · current balance</td>
+                  <td>INTEGER</td>
+                  <td>Whole number</td>
+                  <td>Required, 0 to 20</td>
+                  <td>0</td>
+                </tr>
+              </table>
+            </div>
+            <p>
+              For a foreign key, also name its target. For instance, <code>scores.game_id</code> must match an
+              existing <code>games.id</code>. What goes wrong if a score points to game 99 and that game is
+              missing?
+            </p>
+
+            <h3 id="screens">Sketch an input and an output</h3>
+            <p>
+              A staff member needs to register Pixel. The first sketch says <b>“Value [ &nbsp; ] &nbsp;
+              OK”</b>. What should they enter? How will they know it worked?
+            </p>
+            <p>
+              Compare that sketch with the practice form. Try a balance of 21, then 20. Which message helps you
+              fix a mistake?
+            </p>
+            <div class="duo">
+              <form class="sketch" id="trialForm" novalidate>
+                <b>New player · Practice</b>
+                <label>Screen name<input id="trialName" maxlength="12" value="Pixel" aria-describedby="trialHelp"></label>
+                <label>Credits<input id="trialBalance" type="number" step="1" min="0" max="20" value="0" aria-describedby="trialHelp"></label>
+                <small id="trialHelp">Use 2–12 characters and 0–20 whole credits.</small>
+                <div class="actions">
+                  <button class="primary">Save trial</button>
+                  <button type="reset">Start again</button>
+                </div>
+                <small>Each trial checks one entry. It does not save a real account.</small>
+              </form>
+              <div class="sketch" id="board">
+                <b>Drift · Leaderboard</b>
+                <p>Who scored most on Drift?</p>
+                <table>
+                  <tr>
+                    <th>Alias</th>
+                    <th>Points ↓</th>
+                  </tr>
+                  <tr>
+                    <td>Nova</td>
+                    <td>70</td>
+                  </tr>
+                  <tr>
+                    <td>Pip</td>
+                    <td>40</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            <ul id="trialNotes" class="findings" aria-live="polite"></ul>
+            <p class="principle">
+              <b>Design for the task.</b> Label the inputs, show the limits and give users a way to correct
+              mistakes. A report needs a title, useful headings and a clear order.
+            </p>
+            <p>
+              The form helps staff set up an account. The leaderboard helps players compare scores. Which
+              fields from the play log can you leave off a public screen?
+            </p>
+
+            <h3 id="predictions">Predict a test result before building</h3>
+            <p>
+              Each row is one <dfn>test case</dfn>. The arcade allows up to 20 credits. Give each new player a
+              different name so a duplicate name cannot hide a problem with credits.
+            </p>
+            <p>
+              <b>Plan the first three columns.</b> Describe what you want to check, give the exact data you’ll
+              enter and predict what should happen. Leave the last two columns blank until you run the test.
+            </p>
+            <div class="scroll test-scroll" tabindex="0" role="region" aria-label="Test plan">
+              <table class="case-log">
+                <caption>Test plan · New player form</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Description</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Expected results</th>
+                    <th scope="col">Actual results</th>
+                    <th scope="col">Action taken</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Add a player with a typical balance.</td>
+                    <td>Sky, 5 credits</td>
+                    <td>Save Sky with 5 credits.</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Try the highest allowed balance.</td>
+                    <td>Jet, 20 credits</td>
+                    <td>Save Jet with 20 credits.</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Try one credit over the limit.</td>
+                    <td>Fox, 21 credits</td>
+                    <td>Reject the entry. No account for Fox.</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              What would you test at the lower limit? Try it in the form above.
+              <a href="assignment.html#log-example">See the same three tests after testing →</a>
+            </p>
+            <details class="sql-practice" id="sql-rules">
+              <summary>Practise with SQL · Where is the limit?</summary>
+              <section>
+                <div class="practice-tools">
+                  <a href="assignment.html#arcade-practice">Set up arcade.db</a>
+                  <a href="practice.html#rules">Lab · Test a rule ↗</a>
+                </div>
+                <p>
+                  <b>In VS Code</b> · Use your copy of <code>arcade-practice.db</code>. Can a player have
+                  exactly 20 credits? Try the range rule without changing anyone’s balance. A result of 1 means
+                  yes and 0 means no.
+                </p>
+                <pre class="practice-code">SELECT 20 BETWEEN 0 AND 20 AS allowed;</pre>
+                <p>
+                  <b>Try it</b> · Change only the first number. Predict the results for 21, 0 and −1. Try 2.5
+                  as well. What does this check miss?
+                </p>
+                <details class="sql-feedback">
+                  <summary>Check your thinking</summary>
+                  <section>
+                    <p>
+                      Both ends of the range pass. 21 and −1 fail. But 2.5 is in range too. The arcade also
+                      needs a whole-number check. The lab lets you test the full rule.
+                    </p>
+                  </section>
+                </details>
+              </section>
+            </details>
+            <div class="actions">
+              <a href="#own">Next · Start your own design →</a>
+            </div>
+          </section>
+        </details>
+
+        <!-- Own -->
+        <details data-chapter id="own">
+          <summary><span>08</span>How do I start my own design?</summary>
+          <section>
+            <div class="illustrated">
+              <div>
+                <p>
+                  Switch to Hampshire Digital Collective. Read the <a href="index.html">brief</a> and inspect a
+                  few rows from <a href="client-datasheet.html#files">both client files</a>. Keep the originals
+                  safe.
+                </p>
+              </div>
+              <figure data-picture="project"></figure>
+            </div>
+            <nav class="route" aria-label="Revisit a design skill">
+              <a href="#decisions">Entities and fields</a>
+              <a href="#keys">Keys</a>
+              <a href="#example">Links and ERD</a>
+              <a href="#rules">Dictionary and screens</a>
+              <a href="assignment.html#log-example">Tests</a>
+            </nav>
+            <ol>
+              <li>
+                Pick one staff task. Which facts would staff have to find or change? Which results could they
+                calculate?
+              </li>
+              <li>
+                Identify the types of thing staff need to track. Give each a table and list its fields. Finish
+                “One row represents …” for each table. Can you add a new record without inventing other facts?
+              </li>
+              <li>
+                Choose a key for each group. What might repeat or change? Ask in both directions how many
+                records can match. Can a record exist without a match?
+              </li>
+              <li>
+                Draw your ERD. The assignment needs at least three linked tables. Check every field has a
+                purpose and every link has matching types.
+              </li>
+              <li>
+                Trace two real examples from the files. Can you find everything needed for
+                <a href="client-datasheet.html#reports">each report</a>? Adjust your design if a fact is
+                missing or repeated unnecessarily.
+              </li>
+            </ol>
+
+            <h3>Drawing with Visio or the browser editor</h3>
+            <p>
+              <b>Visio</b> · Draw a rectangle for each table. Use a heading and a line for each field. Label
+              types, PKs and FKs. Connect matching key rows and label both ends with how many can match. Save
+              your drawing and copy a clear image to Word.
+            </p>
+            <p>
+              <b>Browser editor</b> · Add a table, then its fields. Use underscores for spaces, for example
+              <code>player_id</code>. Set the primary keys before choosing what each foreign key links to. Save
+              JSON for editing and download a PNG image for Word.
+            </p>
+            <aside>
+              <b>Before building</b>
+              <p>
+                Put your own ERD, dictionary, reasons and screen sketches in 2.1 of the write-up. Add test data
+                and predictions to 2.3. Explain one design choice to a partner.
+              </p>
+            </aside>
+            <div class="actions">
+              <a class="primary" href="assignment.html#design-checklist">Back to Project guide · Complete your design →</a>
+              <a href="erd.html">Draw your ERD</a>
+            </div>
+          </section>
+        </details>
+      </div>
+      <footer>
+        <span>Level 2 Digital · H/618/3678 · 2026–27</span>
+        <a href="Digital%20Collective%20-%20Database%20assignment%20brief.pdf">Print brief (PDF)</a>
+      </footer>
+    </main>
+    <script src="guide/common.js"></script>
+    <script src="guide/figures.js"></script>
+    <script src="guide/diagram.js"></script>
+    <script src="guide/engine.js"></script>
+    <script src="guide/sql-runner.js"></script>
+    <script src="guide/design.js"></script>
+    <script src="guide/editor-help.js"></script>
+  </body>
+</html>

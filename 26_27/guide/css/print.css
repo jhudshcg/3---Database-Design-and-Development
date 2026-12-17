@@ -1,0 +1,154 @@
+/* Loaded with media="print". Keep the actual data visible when controls disappear. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: light;
+  font-size: 10.5pt;
+  --ink: #142d46;
+  --soft: #435b70;
+  --accent: #00574e;
+  --bg: white;
+  --paper: white;
+  --tint: #edf7f4;
+}
+#content {
+  --reading-scale: 1;
+}
+nav,
+footer,
+summary:after,
+.actions,
+button,
+.skip,
+.copy-sql,
+.editor-map,
+[data-editor],
+.lessonbar,
+.route,
+.workspace .controls,
+#message,
+#cardStep {
+  display: none;
+}
+main {
+  padding: 0;
+}
+header,
+details,
+aside,
+body,
+pre,
+.run textarea {
+  color: var(--ink);
+  background: white;
+}
+header {
+  padding: 0;
+}
+header div,
+header p,
+dt,
+summary span {
+  color: #11534f;
+}
+article {
+  padding: 0;
+  border: 0;
+}
+article#project {
+  break-before: page;
+}
+.primary {
+  background: none;
+  color: var(--accent);
+}
+.pairs > div {
+  padding: 0.4em;
+}
+summary,
+h2,
+h3 {
+  break-after: avoid;
+}
+details section {
+  padding: 0.4rem;
+}
+.findings li,
+.pathway,
+.principle,
+tr,
+.tap-scene,
+.flat-task,
+.choice-intro,
+.linked-tables,
+#findings li {
+  break-inside: avoid;
+}
+.scroll,
+.run .scroll,
+#result .scroll,
+#trialNotes:not(:empty),
+#frameSQL {
+  overflow: visible;
+  max-height: none;
+}
+.value-buttons button {
+  display: inline;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
+#lookupGrid button {
+  min-height: 0;
+  padding: 0.4rem;
+}
+#lookupGrid button.balance-correct::after {
+  display: none;
+}
+.case-log {
+  min-width: 0;
+  font-size: 10pt;
+}
+.illustrated {
+  grid-template-columns: 1.25fr 1fr;
+}
+.illustrated figure {
+  max-width: 8cm;
+}
+.brief-scene img {
+  max-width: 5.6cm;
+  margin: 0.5cm auto 0;
+}
+.brief-scene {
+  grid-template-columns: 1fr 5.8cm;
+}
+.workspace {
+  display: block;
+}
+.entity-erd svg,
+#drawing svg,
+#worked svg {
+  width: 100%;
+  min-width: 0;
+}
+.run textarea {
+  white-space: pre-wrap;
+}
+
+#copies [data-play-step][hidden],
+#copies [data-flat-step][hidden] {
+  display: block;
+  margin-top: 0.8rem;
+}
+#copies .tap-art {
+  max-width: 15cm;
+}
+#copies #findings[hidden],
+#copies #findings li[hidden],
+#copies #linkedResults p[hidden] {
+  display: block;
+}
+#findings li b {
+  display: block;
+}

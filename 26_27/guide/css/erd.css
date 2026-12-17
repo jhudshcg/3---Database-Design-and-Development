@@ -1,0 +1,125 @@
+/* ERD editor workspace, preview and editing controls. */
+
+#drawing svg {
+  display: block;
+  margin: auto;
+  min-width: 0;
+  width: calc(var(--diagram-width) * var(--reading-scale, 1));
+  max-width: none;
+  height: auto;
+}
+#drawing {
+  padding-bottom: 0.5rem;
+}
+.erd main {
+  max-width: 76rem;
+}
+.erd header {
+  padding: 1.35rem;
+}
+.erd header p {
+  max-width: 52rem;
+}
+.erd h1 {
+  font-size: 1.9em;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(17rem, 20rem) minmax(0, 1fr);
+  gap: 1.1rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+.workspace > div {
+  padding: 1rem;
+  background: var(--paper);
+  border-radius: 0.7rem;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.workspace label {
+  font-weight: bold;
+  margin: 0.55rem 0 0.25rem;
+}
+.workspace input,
+.workspace select {
+  font: inherit;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--soft);
+  border-radius: 0.35rem;
+  padding: 0.4rem;
+  width: 100%;
+  min-width: 0;
+}
+.workspace button {
+  padding: 0.38rem 0.6rem;
+}
+.workspace h2 {
+  font-size: 1.15em;
+  margin: 1rem 0 0.5rem;
+}
+.workspace summary {
+  font-size: 1em;
+  padding: 0.55rem;
+  gap: 0.3rem;
+}
+.workspace section {
+  padding: 0 0.65rem 0.6rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+}
+.row input {
+  flex: 1 1 7rem;
+}
+#rename button {
+  margin-top: 0.5rem;
+}
+#fields .row {
+  font-size: 0.94em;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+.row b {
+  flex: 1 1 5rem;
+}
+#relations p {
+  border-top: 1px solid var(--line);
+  padding-top: 0.4rem;
+}
+#message {
+  max-width: none;
+  padding: 0.55rem 0.85rem;
+  background: var(--tint);
+  border-left: 4px solid var(--accent);
+}
+#message.problem {
+  border-color: #d87a11;
+  font-weight: bold;
+}
+@media (min-width: 56rem) and (min-height: 43rem) {
+  .preview {
+    position: sticky;
+    top: 1rem;
+    max-height: 94vh;
+    overflow: auto;
+  }
+}
+@media (max-width: 55rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#drawing:has(svg) {
+  background: #f2f6fa;
+  border-radius: 0.6rem;
+}
+
+html[data-large-text] .workspace {
+  grid-template-columns: minmax(0, 1fr);
+}

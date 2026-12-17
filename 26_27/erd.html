@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Draw your ERD · Database workshop</title>
+    <link rel="stylesheet" href="guide/css/common.css">
+    <link rel="stylesheet" href="guide/css/components.css">
+    <link rel="stylesheet" href="guide/css/erd.css">
+    <link rel="stylesheet" href="guide/css/print.css" media="print">
+  </head>
+  <body class="erd">
+    <a href="#content" class="skip">Skip to content</a>
+    <main>
+      <!-- Shared navigation. Edit teacher_26_27/navigation.html and run package.py. -->
+      <nav aria-label="Project">
+        <div class="links">
+          <a href="index.html">Brief</a>
+          <a href="assignment.html">Project guide</a>
+          <a href="design.html">DB concepts</a>
+          <a href="build.html">Build guide</a>
+          <a href="practice.html">SQLite lab</a>
+          <a href="client-datasheet.html">Client data</a>
+        </div>
+        <div class="display" role="group" aria-label="Display settings">
+          <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </g>
+            </svg>
+          </button>
+          <button id="tintButton" type="button" aria-label="Screen tint" aria-expanded="false" aria-controls="tintPanel" title="Screen tint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5C10 6 4.8 11.2 4.8 14.7a7.2 7.2 0 0 0 14.4 0C19.2 11.2 14 6 12 2.5Z" fill="var(--wash,none)"/>
+              <path d="M8.4 15a3.6 3.6 0 0 0 3 3.5"/>
+            </svg>
+          </button>
+          <div id="tintPanel" role="group" aria-label="Choose a screen tint" hidden>
+            <div class="tintTitle"><b>Screen tint</b><button type="button" id="clearTint">Clear</button></div>
+            <div class="swatches"></div>
+            <label for="strength">Strength <output id="level" for="strength"></output></label>
+            <input id="strength" type="range" min="10" max="100" step="5" value="50">
+          </div>
+          <span class="typeSize">
+            <button id="smaller" type="button" aria-label="Decrease text size" title="Smaller text"><span aria-hidden="true">A</span></button>
+            <button id="normal" type="button" aria-label="Reset text size" title="Reset text size">100%</button>
+            <button id="bigger" type="button" aria-label="Increase text size" title="Larger text"><span aria-hidden="true">A</span></button>
+          </span>
+        </div>
+      </nav>
+
+      <div id="content" class="workshop">
+        <header>
+          <div>Database design · AC 2.1</div>
+          <h1>Draw your ERD</h1>
+          <p id="mode">
+            Start with a table. Give it fields and a primary key. Then add another table and link them.
+          </p>
+        </header>
+        <div class="actions">
+          <a href="design.html#example">← How to read an ERD</a>
+          <a id="switch" href="erd.html?example">Try the arcade example</a>
+          <a href="assignment.html#design">Design checklist</a>
+        </div>
+        <details>
+          <summary>How to create and save a diagram</summary>
+          <section>
+            <ol>
+              <li>
+                Add a table. Use short names with letters, numbers and underscores, starting with a letter. For
+                example, Player ID becomes player_id.
+              </li>
+              <li>
+                Add a field. Choose its type and mark the primary key (PK) that identifies each row. This tool
+                supports one field per primary key.
+              </li>
+              <li>
+                Add your next table. For a field that refers to an existing record, choose foreign key (FK).
+                Pick the target PK and match its type. Each line assumes a required link to one parent. A
+                parent can have zero or many matching rows.
+              </li>
+              <li>
+                Use Edit to change a field or its link. Choose Ordinary field to remove the link. Put related
+                tables on opposite sides to help keep lines clear.
+              </li>
+              <li>
+                Save JSON to keep your work. Next time, choose Open JSON and select that file. Use Save PNG to
+                get a picture for Word. For optional links, compound keys or other layouts, use Visio.
+              </li>
+            </ol>
+            <p>
+              Only add names and types here. Record rules and defaults in your data dictionary. This is a
+              drawing tool. You will build your actual database in SQLite.
+            </p>
+          </section>
+        </details>
+        <div class="actions">
+          <button class="primary" id="save">Save JSON</button>
+          <button id="openFile">Open JSON</button>
+          <input type="file" accept=".json,application/json" id="file" hidden>
+          <button id="png">Save PNG</button>
+          <button id="undo">Undo</button>
+          <button id="clear">New diagram</button>
+        </div>
+        <p id="message" role="status">Save a JSON copy before closing this page or switching computers.</p>
+        <div class="workspace">
+          <div class="controls">
+            <form id="newTable">
+              <label for="newName">New table</label>
+              <div class="row">
+                <input required id="newName" maxlength="40" placeholder="Table name" autocomplete="off">
+                <button>Add table</button>
+              </div>
+            </form>
+            <div id="editTable" hidden>
+              <label for="current">Working on</label>
+              <select id="current"></select>
+              <details>
+                <summary>Rename, move or remove</summary>
+                <section>
+                  <form id="rename">
+                    <label for="tableName">Table name</label>
+                    <input id="tableName" required maxlength="40">
+                    <button>Rename</button>
+                  </form>
+                  <div class="row">
+                    <button id="side">Swap side</button>
+                    <button id="up">Move up</button>
+                    <button id="remove">Remove table</button>
+                  </div>
+                </section>
+              </details>
+              <h2 id="fieldHeading">Add a field</h2>
+              <form id="fieldForm">
+                <label for="fieldName">Field name</label>
+                <input required maxlength="40" id="fieldName" autocomplete="off">
+                <label for="type">Data type</label>
+                <select id="type">
+                  <option>INTEGER</option>
+                  <option>TEXT</option>
+                  <option>REAL</option>
+                  <option>NUMERIC</option>
+                  <option>BLOB</option>
+                </select>
+                <label for="key">Key</label>
+                <select id="key">
+                  <option value="">Ordinary field</option>
+                  <option value="PK">Primary key (PK)</option>
+                  <option value="FK">Foreign key (FK)</option>
+                </select>
+                <div hidden id="link">
+                  <label for="target">Links to</label>
+                  <select id="target"></select>
+                  <p id="linkHelp"></p>
+                </div>
+                <div class="row">
+                  <button class="primary" id="applyField">Add field</button>
+                  <button type="button" id="cancel" hidden>Cancel</button>
+                </div>
+              </form>
+              <div id="fields"></div>
+            </div>
+          </div>
+          <div class="preview">
+            <div class="scroll" id="drawing" tabindex="0" aria-label="Diagram preview"></div>
+            <p id="legend">
+              <b>PK</b> primary key <b>FK</b> foreign key<br><b>1</b> exactly one <b>0..*</b> zero or many
+            </p>
+            <div id="relations"></div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <span>Level 2 Digital · H/618/3678 · 2026–27</span>
+        <a href="Digital%20Collective%20-%20Database%20assignment%20brief.pdf">Print brief (PDF)</a>
+      </footer>
+    </main>
+    <script src="guide/common.js"></script>
+    <script src="guide/diagram.js"></script>
+    <script src="guide/erd.js"></script>
+  </body>
+</html>
